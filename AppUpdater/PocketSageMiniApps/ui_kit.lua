@@ -429,4 +429,31 @@ function K.show_loading(title, line)
   ui.flush(true)
 end
 
+local function safe_frame(body)
+  if type(body) ~= "string" then return false end
+  local w, h, start = body:match("^P4%s+(%d+)%s+(%d+)%s()")
+  w, h = tonumber(w), tonumber(h)
+  return w and h and w > 0 and h > 0 and w <= K.W and h <= K.H
+    and #body - start + 1 >= math.floor((w + 7) / 8) * h
+end
+K.reader_bitmap_ok = safe_frame
+
+function K.reader_read(key)
+  if store and store.read_data then
+    local saved = store.read_data(key)
+    if saved ~= nil then return saved end
+  end
+  local old = cache and cache.get(key)
+  if type(old) ~= "string" then return "" end
+  if store and store.write_data and store.write_data(key, old) then cache.del(key) end
+  return old
+end
+
+function K.reader_write(key, body)
+  if store and store.write_data then return store.write_data(key, body) end
+  if not cache then return false end
+  if body == "" then return cache.del(key) end
+  return cache.set(key, body)
+end
+
 return K

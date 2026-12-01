@@ -6,69 +6,69 @@
         {
             "id": "aquarium",
             "name": "蓝牙鱼缸",
-            "version": "4.0",
+            "version": "4.1",
             "entry": "main.lua",
-            "file": "aquarium-v4.0.json",
-            "hash": "d29a7dd24faa1f34"
+            "file": "aquarium-v4.1.json",
+            "hash": "3311657a68fdac5d"
         },
         {
             "id": "calc",
             "name": "计算器",
-            "version": "1.3",
+            "version": "1.4",
             "entry": "main.lua",
-            "file": "calc-v1.3.json",
-            "hash": "5f08756690724497"
+            "file": "calc-v1.4.json",
+            "hash": "4a2f035046ba1af7"
         },
         {
             "id": "eviljuice",
-            "name": "邪恶苹果汁",
-            "version": "1.6",
+            "name": "蓝牙观察",
+            "version": "1.7",
             "entry": "main.lua",
-            "file": "eviljuice-v1.6.json",
-            "hash": "ab569cb1432ece9d"
+            "file": "eviljuice-v1.7.json",
+            "hash": "b5f2a4013d656c82"
         },
         {
             "id": "filemgr",
             "name": "文件管理器",
-            "version": "1.8",
+            "version": "1.9",
             "entry": "main.lua",
-            "file": "filemgr-v1.8.json",
-            "hash": "568bd93b35ea5f2f"
+            "file": "filemgr-v1.9.json",
+            "hash": "94e5e697164991d7"
         },
         {
             "id": "manbanshi",
             "name": "漫巴士",
-            "version": "1.14.3",
+            "version": "1.14.4",
             "entry": "main.lua",
-            "file": "manbanshi-v1.14.3.json",
-            "hash": "21afc238a8f5790e"
+            "file": "manbanshi-v1.14.4.json",
+            "hash": "50c1c6fc2ca20f6f"
         },
         {
             "id": "netcheck",
             "name": "网络诊断",
-            "version": "1.3",
+            "version": "1.4",
             "entry": "main.lua",
-            "file": "netcheck-v1.3.json",
-            "hash": "ff27cd08b0d474d0"
+            "file": "netcheck-v1.4.json",
+            "hash": "4e930c9b59032419"
         },
         {
             "id": "zerobyw",
             "name": "zero搬运",
-            "version": "1.3.2",
+            "version": "1.3.3",
             "entry": "main.lua",
-            "file": "zerobyw-v1.3.2.json",
-            "hash": "eb33347b56c65936"
+            "file": "zerobyw-v1.3.3.json",
+            "hash": "119babf582fbe752"
         }
     ],
     "promptFile": "prompt-2026.11.15.2.md",
     "promptHash": "30b26475f982d55d",
     "promptVersion": "2026.11.15.2",
-    "libsVersion": "4",
+    "libsVersion": "5",
     "libs": [
         {
             "name": "ui_kit",
             "file": "ui_kit.lua",
-            "hash": "49c29ea1a32eb8f0"
+            "hash": "5017f4328a6e718f"
         }
     ]
 }
