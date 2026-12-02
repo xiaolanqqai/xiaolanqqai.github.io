@@ -60,6 +60,14 @@
             "hash": "4e930c9b59032419"
         },
         {
+            "id": "voicememo",
+            "name": "语音备忘录",
+            "version": "1.0",
+            "entry": "main.lua",
+            "file": "voicememo-v1.0.json",
+            "hash": "d5e7db03bf5d8a07"
+        },
+        {
             "id": "zerobyw",
             "name": "zero搬运",
             "version": "1.3.3",
