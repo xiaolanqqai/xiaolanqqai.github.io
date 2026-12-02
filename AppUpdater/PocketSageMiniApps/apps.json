@@ -6,10 +6,18 @@
         {
             "id": "aquarium",
             "name": "蓝牙鱼缸",
-            "version": "4.1",
+            "version": "4.2",
             "entry": "main.lua",
-            "file": "aquarium-v4.1.json",
-            "hash": "3311657a68fdac5d"
+            "file": "aquarium-v4.2.json",
+            "hash": "2307cecf01837dbb"
+        },
+        {
+            "id": "blescan",
+            "name": "蓝牙观察",
+            "version": "1.0",
+            "entry": "main.lua",
+            "file": "blescan-v1.0.json",
+            "hash": "8d1f90892b523877"
         },
         {
             "id": "calc",
@@ -21,11 +29,11 @@
         },
         {
             "id": "eviljuice",
-            "name": "蓝牙观察",
-            "version": "1.7",
+            "name": "邪恶苹果汁",
+            "version": "1.8",
             "entry": "main.lua",
-            "file": "eviljuice-v1.7.json",
-            "hash": "b5f2a4013d656c82"
+            "file": "eviljuice-v1.8.json",
+            "hash": "419f388776524022"
         },
         {
             "id": "filemgr",
@@ -60,9 +68,9 @@
             "hash": "119babf582fbe752"
         }
     ],
-    "promptFile": "prompt-2026.11.15.2.md",
-    "promptHash": "30b26475f982d55d",
-    "promptVersion": "2026.11.15.2",
+    "promptFile": "prompt-2026.12.01.1.md",
+    "promptHash": "4dd0201a1183002b",
+    "promptVersion": "2026.12.01.1",
     "libsVersion": "5",
     "libs": [
         {
