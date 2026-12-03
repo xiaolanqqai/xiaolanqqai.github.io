@@ -6,10 +6,10 @@
         {
             "id": "aquarium",
             "name": "蓝牙鱼缸",
-            "version": "4.2",
+            "version": "4.3",
             "entry": "main.lua",
-            "file": "aquarium-v4.2.json",
-            "hash": "2307cecf01837dbb"
+            "file": "aquarium-v4.3.json",
+            "hash": "bbf39ffd66c567b5"
         },
         {
             "id": "blescan",
