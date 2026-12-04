@@ -875,9 +875,12 @@
                     
                     // 同步到 GitHub
                     const result = await common.syncToGithub('data/MM.json', encryptedContent);
-                    
+
                     if (result) {
-                        common.log('GitHub 同步任务提交成功', 'success', `SHA: ${result.content.sha}`);
+                        // commitChanges 原子提交返回 { commitSha, treeSha, changed, unchanged }；
+                        // 兼容旧 Contents API 的 { content: { sha } } 结构，避免形态差异误报"同步失败"
+                        const sha = result.commitSha ?? result.content?.sha;
+                        common.log('GitHub 同步任务提交成功', 'success', `SHA: ${sha ?? '(响应未含 SHA)'}`);
                     }
 
                     githubSyncEncryptModal.hide();
