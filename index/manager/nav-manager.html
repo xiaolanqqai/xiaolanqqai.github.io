@@ -1248,14 +1248,14 @@
         // 初始化网站拖拽排序功能
         function initSiteDragAndDrop() {
             // 为所有站点容器添加拖放事件
-            document.querySelectorAll('.sites-container').forEach(container => {
+            document.querySelectorAll('#navTabContent .sites-container').forEach(container => {
                 container.addEventListener('dragover', handleSiteDragOver);
                 container.addEventListener('drop', handleSiteDrop);
                 container.addEventListener('dragleave', handleSiteDragLeave);
             });
 
             // 为所有网站卡片添加拖拽事件
-            document.querySelectorAll('.site-card').forEach(card => {
+            document.querySelectorAll('#navTabContent .site-card').forEach(card => {
                 card.addEventListener('dragstart', handleSiteDragStart);
                 card.addEventListener('dragend', handleSiteDragEnd);
                 card.addEventListener('dragenter', handleSiteDragEnter);
@@ -1666,7 +1666,7 @@
 
         function bindSiteActions() {
             // 绑定卡片双击事件（编辑）
-            document.querySelectorAll('.site-card').forEach(card => {
+            document.querySelectorAll('#navTabContent .site-card').forEach(card => {
                 card.addEventListener('dblclick', function (e) {
                     if (e.target.closest('.delete-corner')) return;
 
@@ -1677,7 +1677,7 @@
             });
 
             // 绑定删除按钮事件
-            document.querySelectorAll('.delete-corner').forEach(btn => {
+            document.querySelectorAll('#navTabContent .delete-corner').forEach(btn => {
                 btn.addEventListener('click', function (e) {
                     e.stopPropagation();
                     const tabIndex = parseInt(this.getAttribute('data-tab-index'));
@@ -1688,7 +1688,12 @@
         }
 
         function editSite(tabIndex, siteIndex) {
-            const site = navData[currentPage].tabs[tabIndex].items[siteIndex];
+            const tab = navData[currentPage]?.tabs?.[tabIndex];
+            const site = tab?.items?.[siteIndex];
+            if (!site) {
+                common.showAlert('无法编辑：未找到对应的网站数据', 'warning');
+                return;
+            }
             
             // 设置编辑模式和索引
             document.getElementById('isEditMode').value = 'true';
@@ -1711,7 +1716,8 @@
         }
 
         function showDeleteConfirm(tabIndex, siteIndex) {
-            const site = navData[currentPage].tabs[tabIndex].items[siteIndex];
+            const site = navData[currentPage]?.tabs?.[tabIndex]?.items?.[siteIndex];
+            if (!site) return;
             document.getElementById('deleteTabIndex').value = tabIndex;
             document.getElementById('deleteSiteIndex').value = siteIndex;
             document.getElementById('deleteSiteName').textContent = site.name;
