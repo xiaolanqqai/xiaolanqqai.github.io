@@ -11,6 +11,7 @@
 - **智能搜索**：首页搜索框支持百度联想词（防抖 + 序号守卫，键盘 ↑↓/Enter/Esc 操作），候选词跟随当前所选引擎
 - **分类导航**：首页与各导航页按选项卡组织站点，支持拖拽排序、跨选项卡移动、深浅色主题切换
 - **六个管理页面**：导航数据、版本历史、探索收藏、密码库、工具项目、App 更新，全部在浏览器内完成编辑并同步到本仓库
+- **AI 工具管理（xiaolan-mcp）**：配套 MCP 服务 [xiaolan-mcp](https://github.com/xiaolanqqai/xiaolan-mcp) 让 AI 工具通过 GitHub API 读写同一批站点数据（项目库 / 导航 / 版本 / 工具页 / 收藏 / 密码库），Token 在本地网页输入
 - **密码库**：`MM-generator` 生成与保管密码规则；`data/MM.json` 使用 PBKDF2-SHA256（10 万次）+ AES-256-CBC 加密，图案密码解锁
 - **局域网工具**：`Network Tool` 按网段与常见 Web 端口探测局域网内可访问页面
 - **App 更新目录**：`AppUpdater/` 下按项目存放安装包，每个项目提供固定下载直链，自动维护 `info.json` 与 `version.json`
@@ -56,6 +57,17 @@
 - 所有改动先暂存，点击「同步到 GitHub」后通过 Git Data API（`blobs → tree → commit → ref`）**一次原子提交**写入，全成功或全失败
 - `info.json` 等元数据采用浅合并写回，保留 `promptFile` / `libs` / `notes` 等自定义字段
 - 同步封装在 `js/github-api-helper.js`，项目名 / 文件名做白名单校验
+
+### 通过 xiaolan-mcp 管理（AI 工具）
+
+除浏览器管理页外，同一批站点数据也可以交给 AI 工具通过 MCP 服务 [xiaolan-mcp](https://github.com/xiaolanqqai/xiaolan-mcp) 读写：
+
+- **覆盖范围**：App 更新项目库、导航数据、版本历史、工具项目、探索收藏、密码库（需在设置页填写图案密码）、通用仓库文件读写与搜索
+- **使用方式**：在 MCP 客户端注册 `node <xiaolan-mcp 路径>/server.js`（零依赖，需 Node 18+）；打开本地设置页 `http://127.0.0.1:17321`，粘贴有本仓库写权限的 GitHub Token 并保存，随后 AI 即可直接调用，无需重启
+- **写入方式**：与管理页一致，多文件改动经 Git Data API 一次原子提交，内容未变化不产生空提交
+- **安全**：Token 只保存在本机 `~/.xiaolan-mcp/config.json`（权限 0600），不经过 AI 对话，也不写入仓库
+
+工具清单（33 个）与配置示例见 [xiaolan-mcp README](https://github.com/xiaolanqqai/xiaolan-mcp)。
 
 ## 工具页与 App 更新目录
 
