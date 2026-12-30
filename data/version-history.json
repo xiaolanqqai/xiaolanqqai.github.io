@@ -5,6 +5,15 @@
   },
   "versions": [
     {
+      "name": "BETA 5.2",
+      "date": "2026-12-30",
+      "changes": [
+        "1：为首页搜索指向剩余 4 个引擎（Alleba / Daum / goo / DuckDuckGo）加入专属 GIF 图示，替换此前共用的百度兜底图，搜索指向切到快递100之后不再重复显示同一张图片",
+        "2：新增 `img/engine/` 图示（alleba.gif、daum.gif、goo.gif、duckduckgo.gif），统一 500×192 白底规格，使用各引擎官方字标/图标并带循环微动效",
+        "3：`js/components/engine-logo-component.js` 中 9–12 号引擎图示改为引用本地 GIF，13 个搜索指向均有独立图示"
+      ]
+    },
+    {
       "name": "BETA 5.1",
       "date": "2026-12-30",
       "changes": [

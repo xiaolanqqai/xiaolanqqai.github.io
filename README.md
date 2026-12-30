@@ -3,14 +3,14 @@
 > 个人导航站与工具集合：快速搜索 + 分类导航 + 六个可视化管理页面，纯静态站点，托管于 GitHub Pages。
 
 - 在线访问：<https://xiaolanqqai.cloud-ip.cc>
-- 当前版本：**BETA 5.1**（2026-12-30）· Bootstrap 6.0.0-alpha.2 · 网站数据 2026.10.15
+- 当前版本：**BETA 5.2**（2026-12-30）· Bootstrap 6.0.0-alpha.2 · 网站数据 2026.10.15
 - 完整更新记录：见 [`data/version-history.json`](data/version-history.json) 或站点「版本管理」页面
 
 ## 功能特性
 
 - **智能搜索**：首页搜索框支持百度联想词（防抖 + 序号守卫，键盘 ↑↓/Enter/Esc 操作），候选词跟随当前所选引擎
 - **分类导航**：首页与各导航页按选项卡组织站点，支持拖拽排序、跨选项卡移动、深浅色主题切换
-- **搜索指向切换**：长按首页搜索框上方图示，两侧显示半透明相邻搜索引擎图示，点击或左右拖拽切换（Bootstrap 6 Carousel）
+- **搜索指向切换**：长按首页搜索框上方图示，两侧显示半透明相邻搜索引擎图示，点击或左右拖拽切换（Bootstrap 6 Carousel）；13 个搜索引擎均有独立图示（`img/engine/` 本地 GIF）
 - **六个管理页面**：导航数据、版本历史、探索收藏、密码库、工具项目、App 更新，全部在浏览器内完成编辑并同步到本仓库
 - **AI 工具管理（xiaolan-mcp）**：配套 MCP 服务 [xiaolan-mcp](https://github.com/xiaolanqqai/xiaolan-mcp) 让 AI 工具通过 GitHub API 读写同一批站点数据（项目库 / 导航 / 版本 / 工具页 / 收藏 / 密码库），Token 在本地网页输入
 - **密码库**：`MM-generator` 生成与保管密码规则；`data/MM.json` 使用 PBKDF2-SHA256（10 万次）+ AES-256-CBC 加密，图案密码解锁
@@ -135,6 +135,7 @@ Ahmia、Aleph、abuse.ch 不支持 URL 查询参数（或需一次性隐藏 toke
 
 | 版本 | 日期 | 摘要 |
 | --- | --- | --- |
+| BETA 5.2 | 2026-12-30 | 为搜索指向剩余 4 个引擎（Alleba / Daum / goo / DuckDuckGo）加入专属 GIF 图示，替换共用的百度兜底图 |
 | BETA 5.1 | 2026-12-30 | 首页搜索指向图示支持长按展开两侧半透明相邻引擎图示，点击或拖拽切换（基于 Bootstrap 6 Carousel） |
 | BETA 5.0 | 2026-12-30 | 升级 Bootstrap 6.0.0-alpha.2：Modal→Dialog、Offcanvas→Drawer、按钮/提示条/徽章主题类与响应式语法全面迁移 |
 | BETA 4.6.9 | 2026-11-13 | 修复 `verify()` 对 gzip/br/deflate 压缩响应的误判，改为按解码后真实字节数比对 |

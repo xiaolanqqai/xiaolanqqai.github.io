@@ -8,7 +8,8 @@
 (function() {
     'use strict';
 
-    // 与 index/More.html 的 engineNames / engines 下标一一对应；9-12 无单独配图，沿用原站兜底图
+    // 与 index/More.html 的 engineNames / engines 下标一一对应；
+    // 9-12 为本地 GIF 图示（500x192，规格对齐已有引擎图示）
     const ENGINE_LOGOS = [
         'https://pic.imgdb.cn/item/659e4f5a871b83018ae315f6.jpg', // 0 192.168.1.x
         'https://pic.imgdb.cn/item/659e4f5a871b83018ae315f6.jpg', // 1 192.168.2.x
@@ -19,10 +20,10 @@
         'https://pic.imgdb.cn/item/659e501d871b83018ae61acb.webp', // 6 Yandex
         'https://pic.imgdb.cn/item/659e4f5a871b83018ae317c6.gif', // 7 BiliBili
         'https://pic.imgdb.cn/item/659e501d871b83018ae61a59.png', // 8 快递100
-        'https://pic.imgdb.cn/item/659e4f5a871b83018ae316a3.gif', // 9 Alleba
-        'https://pic.imgdb.cn/item/659e4f5a871b83018ae316a3.gif', // 10 Daum
-        'https://pic.imgdb.cn/item/659e4f5a871b83018ae316a3.gif', // 11 goo
-        'https://pic.imgdb.cn/item/659e4f5a871b83018ae316a3.gif'  // 12 DuckDuckGo
+        'img/engine/alleba.gif', // 9 Alleba
+        'img/engine/daum.gif', // 10 Daum
+        'img/engine/goo.gif', // 11 goo
+        'img/engine/duckduckgo.gif' // 12 DuckDuckGo
     ];
     const ENGINE_NAMES = ['1.', '2.', '192168', 'Baidu', 'Bing', 'Google.hk', 'Yandex', 'BiliBili', '快递100', 'Alleba', 'Daum', 'goo', 'DuckDuckGo'];
     const ENGINE_COUNT = ENGINE_LOGOS.length;

@@ -128,7 +128,7 @@ xiaolan/
 ├── css/                       # bootstrap/dark-mode/search-form/manager 样式
 ├── data/                      # 站点数据 JSON（见 §7）
 ├── AppUpdater/                # App 更新包目录（管理页写入，每个项目一个子文件夹）
-├── img/  webfonts/            # 静态资源与图标字体
+├── img/  webfonts/            # 静态资源（img/engine/ 为搜索指向引擎图示）与图标字体
 └── docs/
     ├── CODE-WIKI.md           # 本文档
     └── AI-UPLOAD-GUIDE.md     # 本地 AI 上传 AppUpdater 产物的接口引导
@@ -169,7 +169,7 @@ xiaolan/
 
 #### 首页 `index.html`（内联脚本）
 
-- **搜索指向图示**：由 `js/components/engine-logo-component.js` 渲染 **Bootstrap 6 Carousel**（scroll-snap 轮播）：按 `localStorage.oMoreB` 激活对应引擎图示，长按图示在两侧显示半透明相邻引擎图示，点击两侧图示或左右拖拽切换（`ends:'loop'` 循环），点击中间图示 / 空白处 / Esc 收起；切换后写回 `window.oMoreB` 与 `localStorage.oMoreB`。引擎顺序、图片映射与 `index/More.html`、`js/search_ajx.js` 下标 0–12 对齐。
+- **搜索指向图示**：由 `js/components/engine-logo-component.js` 渲染 **Bootstrap 6 Carousel**（scroll-snap 轮播）：按 `localStorage.oMoreB` 激活对应引擎图示，长按图示在两侧显示半透明相邻引擎图示，点击两侧图示或左右拖拽切换（`ends:'loop'` 循环），点击中间图示 / 空白处 / Esc 收起；切换后写回 `window.oMoreB` 与 `localStorage.oMoreB`。引擎顺序、图片映射与 `index/More.html`、`js/search_ajx.js` 下标 0–12 对齐；9–12（Alleba / Daum / goo / DuckDuckGo）使用本地 `img/engine/*.gif`（500×192 白底），其余为图床外链。
 - **`switchTab(tabId)`**：切换导航标签页（nav-tabs）。
 - **`renderNavigation(navData)`**：根据 `data/nav-data.json` 渲染标签行与内容面板，图标取第三方 favicon 服务，失败回退默认图。
 - **`loadNavData(retry)`**：`fetch` 读取导航 JSON，失败带 3 次重试并入错态提示；成功回调 `renderNavigation` + `loadVersionInfo`。
