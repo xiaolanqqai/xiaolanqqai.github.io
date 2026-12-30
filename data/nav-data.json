@@ -1163,6 +1163,10 @@
           {
             "name": "独角鲸云 | Narwhal Cloud",
             "url": "https://dash.fuckip.me/"
+          },
+          {
+            "name": "cloudflare",
+            "url": "https://dash.cloudflare.com/"
           }
         ]
       },
