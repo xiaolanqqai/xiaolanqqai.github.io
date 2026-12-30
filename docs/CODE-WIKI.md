@@ -120,6 +120,7 @@ xiaolan/
 │   │   ├── header-component.js
 │   │   ├── background-component.js
 │   │   ├── search-component.js
+│   │   ├── engine-logo-component.js
 │   │   ├── manager-component.js
 │   │   └── tool-scanner-component.js
 │   ├── *.js                  # 业务逻辑（见 §5/§6）
@@ -168,7 +169,7 @@ xiaolan/
 
 #### 首页 `index.html`（内联脚本）
 
-- **Logo 映射**：按 `localStorage.oMoreB` 选择顶部 logo 图片。
+- **搜索指向图示**：由 `js/components/engine-logo-component.js` 渲染 **Bootstrap 6 Carousel**（scroll-snap 轮播）：按 `localStorage.oMoreB` 激活对应引擎图示，长按图示在两侧显示半透明相邻引擎图示，点击两侧图示或左右拖拽切换（`ends:'loop'` 循环），点击中间图示 / 空白处 / Esc 收起；切换后写回 `window.oMoreB` 与 `localStorage.oMoreB`。引擎顺序、图片映射与 `index/More.html`、`js/search_ajx.js` 下标 0–12 对齐。
 - **`switchTab(tabId)`**：切换导航标签页（nav-tabs）。
 - **`renderNavigation(navData)`**：根据 `data/nav-data.json` 渲染标签行与内容面板，图标取第三方 favicon 服务，失败回退默认图。
 - **`loadNavData(retry)`**：`fetch` 读取导航 JSON，失败带 3 次重试并入错态提示；成功回调 `renderNavigation` + `loadVersionInfo`。
@@ -410,13 +411,14 @@ header-component.js      # 最前，注入 <head> 与全局 helper
 search_ajx.js            # 搜索引擎+联想
 performance-config.js    # defer
 search-component.js      # 生成搜索 DOM
+engine-logo-component.js # 首页搜索指向图示（Bootstrap 6 Carousel，长按/点击/拖拽切换）
 background-component.js  # 背景容器 + 粒子 + 动画 + DarkMode
 foot.js / fish.js        # 由 background 组件异步加载（动画依赖）
 ```
 
 ### 8.2 模块互调关系
 
-- `index.html` → 依赖 `header-component`（helper/head）、`search-component`→`search_ajx`、`background-component`→`foot/fish/dark-mode`、`click-tracker`。
+- `index.html` → 依赖 `header-component`（helper/head）、`search-component`→`search_ajx`、`engine-logo-component`（Bootstrap 6 Carousel）、`background-component`→`foot/fish/dark-mode`、`click-tracker`。
 - 管理系统页面 → `manager-component`（导航/主题）→ `manager-common` → `github-api-helper` → GitHub。
 - MM 相关页 → `mm-crypto`（`MMCrypto`）。
 - 工具扫描页 → `tool-scanner-component` → `tool-scanner`（`LanToolScanner`）。

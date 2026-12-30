@@ -392,6 +392,66 @@ html, body {
 .search-wrapper { position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%,-50%) !important }
 .kuaijie { max-width: 550px; width: 95%; margin: 0 auto }
 
+/* === Engine Logo Switcher (Bootstrap 6 Carousel) === */
+/* Bootstrap 6 Carousel 以 getBoundingClientRect 计算滚动距离，会被祖先 .content-wrapper 的 zoom:.9
+   缩放 0.9 倍导致循环切换错位；这里用 zoom:1/0.9 抵消，组件内尺寸按屏幕像素书写。 */
+.engine-logo-carousel {
+    zoom: calc(1 / 0.9);
+    width: 225px;
+    --bs-carousel-gap: 0px;
+    --bs-carousel-items: 1;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+.engine-logo-carousel .carousel-inner {
+    position: relative;
+    z-index: 2;
+    overflow-x: hidden;
+    touch-action: pan-y;
+}
+.engine-logo-carousel .engine-logo-img {
+    display: block;
+    margin: 0 auto;
+    width: 225px;
+    padding: 3.6px;
+    -webkit-user-drag: none;
+}
+.engine-logo-peek {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    width: min(112px, 16vw);
+    padding: 8px 0;
+    border: 0;
+    background: transparent;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    cursor: pointer;
+    transform: translateY(-50%) scale(.92);
+    transition: opacity .2s ease, transform .2s ease, visibility .2s;
+}
+.engine-logo-peek-prev { right: calc(100% + 6px) }
+.engine-logo-peek-next { left: calc(100% + 6px) }
+.engine-logo-peek img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    border-radius: .5rem;
+    opacity: .5;
+    transition: opacity .2s ease;
+}
+.engine-logo-peek:hover img,
+.engine-logo-peek:focus-visible img { opacity: .75 }
+.engine-logo-carousel.is-switching .engine-logo-peek {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(-50%) scale(1);
+}
+
 /* === Tool Page === */
 .tool-shell {
     padding-top: 48px;

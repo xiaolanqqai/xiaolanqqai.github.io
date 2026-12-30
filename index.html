@@ -12,11 +12,18 @@
   <div class="content-wrapper d-flex flex-column mx-auto">
     <div class="d-flex flex-column justify-content-end" style="height: 57vh;">
       <div class="mx-auto shadow mt-5 rounded-5">
-        <img id="indexing" width="250" src="img/login.png" class="p-1">
+        <div id="engineLogo" class="carousel engine-logo-carousel" aria-roledescription="carousel" aria-label="当前搜索指向">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img width="250" src="img/login.png" class="p-1 engine-logo-img" alt="">
+            </div>
+          </div>
+        </div>
       </div>
       <div class="mx-auto mt-5 pt-5">
         <div id="search-engine-container"></div>
         <script src="js/components/search-component.js"></script>
+        <script src="js/components/engine-logo-component.js"></script>
       </div>
     </div>
     <div class="d-flex flex-column justify-content-center pb-12" style="flex: 1;">
@@ -53,22 +60,6 @@
       script.onload = callback;
       document.head.appendChild(script);
     }
-
-    // Logo 映射
-    const logoMap = {
-      0: 'https://pic.imgdb.cn/item/659e4f5a871b83018ae315f6.jpg',
-      1: 'https://pic.imgdb.cn/item/659e4f5a871b83018ae315f6.jpg',
-      2: 'https://pic.imgdb.cn/item/659e4f5a871b83018ae315f6.jpg',
-      3: 'https://pic.imgdb.cn/item/659e4f5a871b83018ae316a3.gif',
-      4: 'https://pic.imgdb.cn/item/659e4f5a871b83018ae31849.webp',
-      5: 'https://pic.imgdb.cn/item/659e4f59871b83018ae31580.gif',
-      6: 'https://pic.imgdb.cn/item/659e501d871b83018ae61acb.webp',
-      7: 'https://pic.imgdb.cn/item/659e4f5a871b83018ae317c6.gif',
-      8: 'https://pic.imgdb.cn/item/659e501d871b83018ae61a59.png'
-    };
-    const indexing = document.getElementById('indexing');
-    const oMoreB = parseInt(localStorage.getItem('oMoreB') ?? '3');
-    indexing.src = logoMap[oMoreB] ?? logoMap[3];
 
     // 回车搜索
     function handleKeyPress(event) {

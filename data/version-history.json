@@ -5,6 +5,15 @@
   },
   "versions": [
     {
+      "name": "BETA 5.1",
+      "date": "2026-12-30",
+      "changes": [
+        "1：首页搜索指向图示支持长按切换：长按搜索框上方图示，两侧淡入半透明相邻搜索引擎图示；点击两侧图示或左右拖拽切换当前搜索指向，点击中间图示/空白处或按 Esc 收起",
+        "2：复用 Bootstrap 6 Carousel（scroll-snap 轮播）实现 13 个搜索指向的循环切换，新增 `js/components/engine-logo-component.js`，移除 `index.html` 内联 logoMap；首屏仅加载当前与相邻引擎图示",
+        "3：图示尺寸与切换动画对齐原布局（补偿 `.content-wrapper` 的 `zoom:.9`，保证 Carousel 滚动计算与显示一致），支持触摸长按/拖拽，切换结果同步 `window.oMoreB` 与 `localStorage.oMoreB`"
+      ]
+    },
+    {
       "name": "BETA 5.0",
       "date": "2026-12-30",
       "changes": [
