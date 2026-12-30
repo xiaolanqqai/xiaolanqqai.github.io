@@ -13,71 +13,71 @@
 <body class="manager-body">
     <div class="container container-main">
         <!-- 数据状态提示 -->
-        <div class="data-status no-data p-3 mb-4" id="dataStatus">
-            <i class="fas fa-info-circle me-2"></i>
+        <div class="data-status no-data p-5 mb-7" id="dataStatus">
+            <i class="fas fa-info-circle me-3"></i>
             <span>当前没有加载任何版本数据，请先导入JSON文件或添加新版本</span>
         </div>
 
         <!-- 功能卡片区域 -->
-        <div class="row mb-4 g-3">
-            <div class="col-lg-3 col-md-4 col-sm-6">
+        <div class="row mb-7 g-5">
+            <div class="lg:col-3 md:col-4 sm:col-6">
                 <div class="card feature-card h-100">
                     <div class="card-body text-center d-flex flex-column">
-                        <div class="feature-icon text-primary mb-3"><i class="fas fa-plus-circle"></i></div>
+                        <div class="feature-icon text-primary mb-5"><i class="fas fa-plus-circle"></i></div>
                         <h5>添加新版本</h5>
                         <p class="flex-grow-1">创建新的版本记录</p>
-                        <button class="btn manager-btn-primary mt-2" data-bs-toggle="modal"
+                        <button class="btn manager-btn-primary mt-3" data-bs-toggle="dialog"
                             data-bs-target="#addVersionModal">
                             <i class="fas fa-plus me-1"></i>添加版本
                         </button>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="lg:col-3 md:col-4 sm:col-6">
                 <div class="card feature-card h-100">
                     <div class="card-body text-center d-flex flex-column">
-                        <div class="feature-icon text-success mb-3"><i class="fas fa-file-import"></i></div>
+                        <div class="feature-icon text-success mb-5"><i class="fas fa-file-import"></i></div>
                         <h5>导入版本数据</h5>
                         <p class="flex-grow-1">从JSON文件导入版本数据</p>
-                        <button class="btn manager-btn-success mt-2" data-bs-toggle="modal"
+                        <button class="btn manager-btn-success mt-3" data-bs-toggle="dialog"
                             data-bs-target="#importModal">
                             <i class="fas fa-file-import me-1"></i>导入数据
                         </button>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="lg:col-3 md:col-4 sm:col-6">
                 <div class="card feature-card h-100">
                     <div class="card-body text-center d-flex flex-column">
-                        <div class="feature-icon text-primary mb-3"><i class="fas fa-file-export"></i></div>
+                        <div class="feature-icon text-primary mb-5"><i class="fas fa-file-export"></i></div>
                         <h5>保存/导出数据</h5>
                         <p class="flex-grow-1">将当前版本数据保存为JSON文件</p>
-                        <button id="saveDataBtn" class="btn manager-btn-primary mt-2" disabled>
+                        <button id="saveDataBtn" class="btn manager-btn-primary mt-3" disabled>
                             <i class="fas fa-file-export me-1"></i>本地保存
                         </button>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="lg:col-3 md:col-4 sm:col-6">
                 <div class="card feature-card h-100">
                     <div class="card-body text-center d-flex flex-column">
-                        <div class="feature-icon text-warning mb-3"><i class="fas fa-layer-group"></i></div>
+                        <div class="feature-icon text-warning mb-5"><i class="fas fa-layer-group"></i></div>
                         <h5>核心依赖版本</h5>
                         <p class="flex-grow-1">更新系统核心库版本信息</p>
-                        <button class="btn btn-outline-warning mt-2" data-bs-toggle="modal"
+                        <button class="btn btn-outline theme-warning mt-3" data-bs-toggle="dialog"
                             data-bs-target="#editDepsModal">
                             <i class="fas fa-edit me-1"></i>编辑依赖
                         </button>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="lg:col-3 md:col-4 sm:col-6">
                 <div class="card feature-card h-100 border-primary shadow-sm">
                     <div class="card-body text-center d-flex flex-column">
-                        <div class="feature-icon text-info mb-3"><i class="fab fa-github"></i></div>
+                        <div class="feature-icon text-info mb-5"><i class="fab fa-github"></i></div>
                         <h5>GitHub 云端保存</h5>
                         <p class="flex-grow-1">直接同步版本数据到 GitHub 仓库</p>
-                        <button id="githubSaveBtn" class="btn btn-primary mt-2">
+                        <button id="githubSaveBtn" class="btn btn-solid theme-primary mt-3">
                             <i class="fas fa-cloud-upload-alt me-1"></i>立即同步
                         </button>
                     </div>
@@ -87,34 +87,34 @@
         </div>
 
         <!-- 版本列表区域 -->
-        <div class="card manager-card mb-4">
-            <div class="card-header manager-card-header d-flex justify-content-between align-items-center py-3">
+        <div class="card manager-card mb-7">
+            <div class="card-header manager-card-header flex-row d-flex justify-content-between align-items-center py-5">
                 <span>版本历史记录 <span class="readonly-badge">历史版本为只读</span></span>
                 <div>
-                    <button class="btn btn-sm btn-outline-light" id="sortByDateBtn" disabled>
+                    <button class="btn btn-sm btn-outline theme-inverse" id="sortByDateBtn" disabled>
                         <i class="fas fa-sort-amount-down me-1"></i>按日期排序
                     </button>
                 </div>
             </div>
             <div class="card-body">
-                <div class="row g-4">
-                    <div class="col-md-8">
+                <div class="row g-7">
+                    <div class="md:col-8">
                         <div id="versionsContainer">
-                            <div class="text-center p-5 text-muted">
-                                <i class="fas fa-history fa-3x mb-3"></i>
+                            <div class="text-center p-12 fg-secondary">
+                                <i class="fas fa-history fa-3x mb-5"></i>
                                 <p>暂无版本记录，请先导入JSON文件或添加版本</p>
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-4">
+                    <div class="md:col-4">
                         <div class="card h-100">
-                            <div class="card-header py-3">
-                                <i class="fas fa-history me-2"></i>版本时间线
+                            <div class="card-header py-5">
+                                <i class="fas fa-history me-3"></i>版本时间线
                             </div>
-                            <div class="card-body version-timeline p-3">
+                            <div class="card-body version-timeline p-5">
                                 <div class="timeline" id="versionTimeline">
-                                    <div class="text-center p-4 text-muted">
-                                        <i class="fas fa-stream fa-2x mb-2"></i>
+                                    <div class="text-center p-7 fg-secondary">
+                                        <i class="fas fa-stream fa-2x mb-3"></i>
                                         <p>暂无版本时间线</p>
                                     </div>
                                 </div>
@@ -128,105 +128,93 @@
     </div>
 
     <!-- 添加新版本模态框 -->
-    <div class="modal fade" id="addVersionModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">添加新版本</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    <dialog class="dialog dialog-lg" id="addVersionModal">
+<div class="dialog-header">
+            <h5 class="dialog-title">添加新版本</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+        </div>
+        <div class="dialog-body">
+            <form id="addVersionForm">
+                <div class="mb-5">
+                    <label for="versionName" class="form-label">版本名称</label>
+                    <input type="text" class="form-control" id="versionName" placeholder="例如: BETA 3.7.2"
+                        required>
                 </div>
-                <div class="modal-body">
-                    <form id="addVersionForm">
-                        <div class="mb-3">
-                            <label for="versionName" class="form-label">版本名称</label>
-                            <input type="text" class="form-control" id="versionName" placeholder="例如: BETA 3.7.2"
-                                required>
+                <div class="mb-5">
+                    <label for="versionDate" class="form-label">发布日期</label>
+                    <input type="date" class="form-control" id="versionDate" required>
+                </div>
+                <div class="mb-5">
+                    <label for="versionChanges" class="form-label">更新内容</label>
+                    <textarea class="form-control" id="versionChanges" rows="5"
+                        placeholder="每行输入一个更新内容，例如：&#10;1：优化搜索算法&#10;2：更新UI设计" required></textarea>
+                    <div class="form-text">每行输入一个更新内容，以数字和冒号开头</div>
+                </div>
+            </form>
+        </div>
+        <div class="dialog-footer">
+            <button type="button" class="btn btn-solid theme-secondary" data-bs-dismiss="dialog">取消</button>
+            <button type="button" class="btn manager-btn-primary" id="confirmAddVersion">添加版本</button>
+        </div>
+    </dialog>
+
+    <!-- 编辑依赖模态框 -->
+            <dialog class="dialog" id="editDepsModal">
+<div class="dialog-header">
+                    <h5 class="dialog-title">编辑核心依赖版本</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+                </div>
+                <div class="dialog-body">
+                    <form id="editDepsForm">
+                        <div class="mb-5">
+                            <label for="depBootstrap" class="form-label">Bootstrap 版本</label>
+                            <input type="text" class="form-control" id="depBootstrap"
+                                placeholder="例如: Bootstrap_v5.3.2">
                         </div>
-                        <div class="mb-3">
-                            <label for="versionDate" class="form-label">发布日期</label>
-                            <input type="date" class="form-control" id="versionDate" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="versionChanges" class="form-label">更新内容</label>
-                            <textarea class="form-control" id="versionChanges" rows="5"
-                                placeholder="每行输入一个更新内容，例如：&#10;1：优化搜索算法&#10;2：更新UI设计" required></textarea>
-                            <div class="form-text">每行输入一个更新内容，以数字和冒号开头</div>
+                        <div class="mb-5">
+                            <label for="depSiteData" class="form-label">网站数据版本</label>
+                            <input type="text" class="form-control" id="depSiteData"
+                                placeholder="例如: 网站数据_2026.09.10">
                         </div>
                     </form>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
-                    <button type="button" class="btn manager-btn-primary" id="confirmAddVersion">添加版本</button>
+                <div class="dialog-footer">
+                    <button type="button" class="btn btn-solid theme-secondary" data-bs-dismiss="dialog">取消</button>
+                    <button type="button" class="btn btn-solid theme-warning" id="confirmEditDeps">保存修改</button>
                 </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- 编辑依赖模态框 -->
-            <div class="modal fade" id="editDepsModal" tabindex="-1" aria-hidden="true">
-                <div class="modal-dialog">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title">编辑核心依赖版本</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                        </div>
-                        <div class="modal-body">
-                            <form id="editDepsForm">
-                                <div class="mb-3">
-                                    <label for="depBootstrap" class="form-label">Bootstrap 版本</label>
-                                    <input type="text" class="form-control" id="depBootstrap"
-                                        placeholder="例如: Bootstrap_v5.3.2">
-                                </div>
-                                <div class="mb-3">
-                                    <label for="depSiteData" class="form-label">网站数据版本</label>
-                                    <input type="text" class="form-control" id="depSiteData"
-                                        placeholder="例如: 网站数据_2026.09.10">
-                                </div>
-                            </form>
-                        </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
-                            <button type="button" class="btn btn-warning" id="confirmEditDeps">保存修改</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            </dialog>
 
             <!-- 导入数据模态框 -->
-            <div class="modal fade" id="importModal" tabindex="-1" aria-hidden="true">
-                <div class="modal-dialog modal-lg">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title">导入版本数据</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <dialog class="dialog dialog-lg" id="importModal">
+<div class="dialog-header">
+                    <h5 class="dialog-title">导入版本数据</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+                </div>
+                <div class="dialog-body">
+                    <div class="upload-area p-7 mb-5" id="dropArea">
+                        <div class="upload-icon mb-3"><i class="fas fa-cloud-upload-alt"></i></div>
+                        <h5>拖放JSON文件到这里</h5>
+                        <p class="fg-secondary">或者</p>
+                        <label for="jsonFile" class="btn manager-btn-primary"><i
+                                class="fas fa-folder-open me-1"></i>选择文件</label>
+                        <input type="file" id="jsonFile" accept=".json" class="d-none">
+                        <div class="mt-5"><small class="fg-secondary">支持标准的JSON格式文件</small></div>
+                    </div>
+                    <div id="fileInfo" class="d-none">
+                        <div class="alert theme-success">
+                            <i class="fas fa-check-circle me-3"></i>
+                            <span id="fileName">已选择文件：</span>
                         </div>
-                        <div class="modal-body">
-                            <div class="upload-area p-4 mb-3" id="dropArea">
-                                <div class="upload-icon mb-2"><i class="fas fa-cloud-upload-alt"></i></div>
-                                <h5>拖放JSON文件到这里</h5>
-                                <p class="text-muted">或者</p>
-                                <label for="jsonFile" class="btn manager-btn-primary"><i
-                                        class="fas fa-folder-open me-1"></i>选择文件</label>
-                                <input type="file" id="jsonFile" accept=".json" class="d-none">
-                                <div class="mt-3"><small class="text-muted">支持标准的JSON格式文件</small></div>
-                            </div>
-                            <div id="fileInfo" class="d-none">
-                                <div class="alert alert-success">
-                                    <i class="fas fa-check-circle me-2"></i>
-                                    <span id="fileName">已选择文件：</span>
-                                </div>
-                                <h6 class="mt-4">JSON预览：</h6>
-                                <div class="json-preview p-3" id="jsonPreview"></div>
-                            </div>
-                        </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
-                            <button type="button" class="btn manager-btn-primary" id="confirmImport"
-                                disabled>确认导入</button>
-                        </div>
+                        <h6 class="mt-7">JSON预览：</h6>
+                        <div class="json-preview p-5" id="jsonPreview"></div>
                     </div>
                 </div>
-            </div>
+                <div class="dialog-footer">
+                    <button type="button" class="btn btn-solid theme-secondary" data-bs-dismiss="dialog">取消</button>
+                    <button type="button" class="btn manager-btn-primary" id="confirmImport"
+                        disabled>确认导入</button>
+                </div>
+            </dialog>
 
             <script>
                 // 快捷访问 managerCommon
@@ -270,11 +258,11 @@
 
                     const addVersionModalEl = document.getElementById('addVersionModal');
                     if (addVersionModalEl) {
-                        addVersionModal = new bootstrap.Modal(addVersionModalEl);
+                        addVersionModal = new bootstrap.Dialog(addVersionModalEl);
                     }
                     const importModalEl = document.getElementById('importModal');
                     if (importModalEl) {
-                        importModal = new bootstrap.Modal(importModalEl);
+                        importModal = new bootstrap.Dialog(importModalEl);
                     }
 
                     confirmAddVersion = document.getElementById('confirmAddVersion');
@@ -300,12 +288,12 @@
                     githubSaveBtn.addEventListener('click', saveToGithub);
 
                     // 为添加版本模态框添加显示事件监听器，设置默认值
-                    document.getElementById('addVersionModal').addEventListener('show.bs.modal', function () {
+                    document.getElementById('addVersionModal').addEventListener('show.bs.dialog', function () {
                         setDefaultValues();
                     });
 
                     // 为编辑依赖模态框添加显示事件监听器，回显当前值
-                    document.getElementById('editDepsModal').addEventListener('show.bs.modal', function () {
+                    document.getElementById('editDepsModal').addEventListener('show.bs.dialog', function () {
                         if (versionData.dependencies) {
                             document.getElementById('depBootstrap').value = versionData.dependencies.bootstrap || '';
                             document.getElementById('depSiteData').value = versionData.dependencies.site_data || '';
@@ -381,13 +369,13 @@
                     const hasData = versionData.versions && versionData.versions.length > 0;
 
                     if (hasData) {
-                        dataStatus.className = 'data-status has-data p-3 mb-4';
-                        dataStatus.innerHTML = `<i class="fas fa-check-circle me-2"></i><span>已加载 ${versionData.versions.length} 个版本记录</span>`;
+                        dataStatus.className = 'data-status has-data p-5 mb-7';
+                        dataStatus.innerHTML = `<i class="fas fa-check-circle me-3"></i><span>已加载 ${versionData.versions.length} 个版本记录</span>`;
                         sortByDateBtn.disabled = false;
                         saveDataBtn.disabled = false;
                     } else {
-                        dataStatus.className = 'data-status no-data p-3 mb-4';
-                        dataStatus.innerHTML = `<i class="fas fa-info-circle me-2"></i><span>当前没有加载任何版本数据，请先导入JSON文件或添加新版本</span>`;
+                        dataStatus.className = 'data-status no-data p-5 mb-7';
+                        dataStatus.innerHTML = `<i class="fas fa-info-circle me-3"></i><span>当前没有加载任何版本数据，请先导入JSON文件或添加新版本</span>`;
                         sortByDateBtn.disabled = true;
                         saveDataBtn.disabled = true;
                     }
@@ -438,7 +426,7 @@
                     versionsContainer.innerHTML = '';
 
                     if (!versionData.versions || versionData.versions.length === 0) {
-                        versionsContainer.innerHTML = '<div class="text-center p-5 text-muted"><i class="fas fa-history fa-3x mb-3"></i><p>暂无版本记录，请先导入JSON文件或添加版本</p></div>';
+                        versionsContainer.innerHTML = '<div class="text-center p-12 fg-secondary"><i class="fas fa-history fa-3x mb-5"></i><p>暂无版本记录，请先导入JSON文件或添加版本</p></div>';
                         return;
                     }
 
@@ -447,23 +435,23 @@
 
                     sortedVersions.forEach((version, index) => {
                         const versionCard = document.createElement('div');
-                        versionCard.className = 'card version-card mb-3';
+                        versionCard.className = 'card version-card mb-5';
                         versionCard.innerHTML = `
-                    <div class="version-header p-3">
+                    <div class="version-header p-5">
                         <div class="d-flex justify-content-between align-items-center">
-                            <h5 class="mb-2">${version.name}</h5>
+                            <h5 class="mb-3">${version.name}</h5>
                             <div class="action-buttons">
                                 <span class="readonly-badge">只读</span>
                             </div>
                         </div>
                         <div class="d-flex align-items-center">
-                            <i class="fas fa-calendar-alt me-2"></i>
+                            <i class="fas fa-calendar-alt me-3"></i>
                             <span>${formatDate(version.date)}</span>
                         </div>
                     </div>
                     <div class="card-body">
                         <h6>更新内容：</h6>
-                        <div class="version-changes mt-3">
+                        <div class="version-changes mt-5">
                             ${renderChanges(version.changes)}
                         </div>
                     </div>
@@ -477,7 +465,7 @@
                     versionTimeline.innerHTML = '';
 
                     if (!versionData.versions || versionData.versions.length === 0) {
-                        versionTimeline.innerHTML = '<div class="text-center p-4 text-muted"><i class="fas fa-stream fa-2x mb-2"></i><p>暂无版本时间线</p></div>';
+                        versionTimeline.innerHTML = '<div class="text-center p-7 fg-secondary"><i class="fas fa-stream fa-2x mb-3"></i><p>暂无版本时间线</p></div>';
                         return;
                     }
 
@@ -503,11 +491,11 @@
                 // 渲染更新内容
                 function renderChanges(changes) {
                     if (!changes || changes.length === 0) {
-                        return '<p class="text-muted">暂无更新内容</p>';
+                        return '<p class="fg-secondary">暂无更新内容</p>';
                     }
 
                     return changes.map(change => {
-                        return `<div class="border-bottom py-2">${change}</div>`;
+                        return `<div class="border-bottom py-3">${change}</div>`;
                     }).join('');
                 }
 
@@ -521,7 +509,7 @@
                     versionData.dependencies.bootstrap = bootstrapVal;
                     versionData.dependencies.site_data = siteDataVal;
 
-                    bootstrap.Modal.getInstance(document.getElementById('editDepsModal')).hide();
+                    bootstrap.Dialog.getInstance(document.getElementById('editDepsModal')).hide();
                     common.showAlert('依赖版本信息已更新，请记得同步到云端', 'success');
                     common.log('更新了核心依赖版本信息', 'info');
                 }

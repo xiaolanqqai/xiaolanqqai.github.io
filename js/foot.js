@@ -11,5 +11,5 @@ function loadVersionInfo(data) {
 function checkPageStatus() {
     const el = document.getElementById('state1');
     const isLocal = window.location.protocol === 'file:';
-    if (el) { el.textContent = isLocal ? 'Local' : 'Server'; el.className = `badge ${isLocal ? 'text-bg-warning' : 'text-bg-success'}`; }
+    if (el) { el.textContent = isLocal ? 'Local' : 'Server'; el.className = `badge ${isLocal ? 'theme-warning' : 'theme-success'}`; }
 }

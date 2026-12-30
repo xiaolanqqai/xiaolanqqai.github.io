@@ -28,10 +28,10 @@
     const injectFooter = () => {
         if (document.querySelector('.manager-footer')) return;
         const div = document.createElement('div');
-        div.className = 'manager-footer py-3 mt-4';
+        div.className = 'manager-footer py-5 mt-7';
         div.innerHTML = `
 <div class="container text-center">
-    <p class="mb-1 text-muted">${currentHeader.title} &copy; 2026 Xiaolan</p>
+    <p class="mb-1 fg-secondary">${currentHeader.title} &copy; 2026 Xiaolan</p>
     <p class="mb-0 small"><a href="../../index.html" class="text-decoration-none text-secondary">返回首页</a></p>
 </div>`;
         document.body.appendChild(div);
@@ -57,7 +57,7 @@
     <button id="themeToggle" class="manager-nav-button" title="切换主题">
         <i id="themeIcon" class="fas fa-adjust"></i>
     </button>
-    <button class="manager-nav-button bg-warning" title="操作日志" data-bs-toggle="offcanvas" data-bs-target="#logOffcanvas">
+    <button class="manager-nav-button bg-warning" title="操作日志" data-bs-toggle="drawer" data-bs-target="#logOffcanvas">
         <i class="fas fa-exclamation-circle"></i>
     </button>
 </div>`;
@@ -93,10 +93,10 @@
     const injectHeader = () => {
         if (document.querySelector('.manager-header')) return;
         const div = document.createElement('div');
-        div.className = 'manager-header header-gradient py-4 mb-4';
+        div.className = 'manager-header header-gradient py-7 mb-7';
         div.innerHTML = `
 <div class="container">
-    <h1 class="text-center mb-2 text-light">${currentHeader.title}</h1>
+    <h1 class="text-center mb-3 text-light">${currentHeader.title}</h1>
     <p class="text-center mb-0 text-light opacity-75">${currentHeader.desc}</p>
 </div>`;
         const target = document.querySelector('.container, .container-fluid');
@@ -108,69 +108,62 @@
     // --- Log Offcanvas ---
     const injectLogOffcanvas = () => {
         if (document.getElementById('logOffcanvas')) return;
-        const div = document.createElement('div');
-        div.className = 'offcanvas offcanvas-end';
-        div.id = 'logOffcanvas'; div.tabIndex = -1;
-        div.setAttribute('aria-labelledby', 'logOffcanvasLabel');
-        div.innerHTML = `
-<div class="offcanvas-header border-bottom">
-    <h5 class="offcanvas-title" id="logOffcanvasLabel"><i class="fas fa-history me-2"></i>操作日志</h5>
-    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        const dialog = document.createElement('dialog');
+        dialog.className = 'drawer drawer-end';
+        dialog.id = 'logOffcanvas';
+        dialog.setAttribute('aria-labelledby', 'logOffcanvasLabel');
+        dialog.innerHTML = `
+<div class="drawer-header border-bottom">
+    <h5 class="drawer-title" id="logOffcanvasLabel"><i class="fas fa-history me-3"></i>操作日志</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
 </div>
-<div class="offcanvas-body">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <span class="text-muted small">系统实时操作记录</span>
-        <button class="btn btn-sm btn-outline-danger" id="clearLogsBtn">
+<div class="drawer-body">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <span class="fg-secondary small">系统实时操作记录</span>
+        <button class="btn btn-sm btn-outline theme-danger" id="clearLogsBtn">
             <i class="fas fa-trash-alt me-1"></i>清空
         </button>
     </div>
     <div id="logContainer" class="log-container-shared"></div>
-    <div id="emptyLogMessage" class="text-center text-muted py-5 d-none">
-        <i class="fas fa-clipboard-list fa-3x mb-3 opacity-25"></i>
+    <div id="emptyLogMessage" class="text-center fg-secondary py-12 d-none">
+        <i class="fas fa-clipboard-list fa-3x mb-5 opacity-25"></i>
         <p>暂无操作日志</p>
     </div>
-    <div class="mt-5 p-3 bg-light rounded border">
-        <h6 class="text-muted mb-3 small fw-bold"><i class="fas fa-tools me-2"></i>辅助工具</h6>
-        <div class="d-grid gap-2">
-            <button class="btn btn-sm btn-outline-primary text-start" id="checkUrlBtn">
-                <i class="fas fa-link me-2 w-20px"></i>检查 URL 格式
+    <div class="mt-12 p-5 bg-light rounded border">
+        <h6 class="fg-secondary mb-5 small fw-bold"><i class="fas fa-tools me-3"></i>辅助工具</h6>
+        <div class="d-grid gap-3">
+            <button class="btn btn-sm btn-outline theme-primary text-start" id="checkUrlBtn">
+                <i class="fas fa-link me-3 w-20px"></i>检查 URL 格式
             </button>
-            <button class="btn btn-sm btn-outline-success text-start" id="checkAccessibilityBtn">
-                <i class="fas fa-check-circle me-2 w-20px"></i>检查可访问性
+            <button class="btn btn-sm btn-outline theme-success text-start" id="checkAccessibilityBtn">
+                <i class="fas fa-check-circle me-3 w-20px"></i>检查可访问性
             </button>
         </div>
     </div>
-    <div class="mt-4 p-3 bg-light rounded border">
-        <h6 class="text-muted mb-3 small fw-bold"><i class="fas fa-key me-2"></i>GitHub Token 注入</h6>
-        <div id="tokenStatus" class="alert alert-warning py-2 small mb-2">
+    <div class="mt-7 p-5 bg-light rounded border">
+        <h6 class="fg-secondary mb-5 small fw-bold"><i class="fas fa-key me-3"></i>GitHub Token 注入</h6>
+        <div id="tokenStatus" class="alert theme-warning py-3 small mb-3">
             <i class="fas fa-exclamation-triangle me-1"></i>未配置，无法同步到 GitHub
         </div>
-        <div class="input-group input-group-sm mb-2">
+        <div class="input-group input-group-sm mb-3">
             <input type="password" class="form-control" id="githubTokenInput" placeholder="github_pat_..." autocomplete="off" aria-label="GitHub Token">
-            <button class="btn btn-outline-secondary" type="button" id="toggleTokenBtn" title="显示/隐藏 Token">
+            <button class="btn btn-outline theme-secondary" type="button" id="toggleTokenBtn" title="显示/隐藏 Token">
                 <i class="fas fa-eye"></i>
             </button>
         </div>
-        <div class="d-grid gap-2">
-            <button class="btn btn-sm btn-outline-primary text-start" id="saveTokenBtn">
-                <i class="fas fa-save me-2 w-20px"></i>保存 Token
+        <div class="d-grid gap-3">
+            <button class="btn btn-sm btn-outline theme-primary text-start" id="saveTokenBtn">
+                <i class="fas fa-save me-3 w-20px"></i>保存 Token
             </button>
-            <button class="btn btn-sm btn-outline-danger text-start" id="clearTokenBtn">
-                <i class="fas fa-trash-alt me-2 w-20px"></i>清除 Token
+            <button class="btn btn-sm btn-outline theme-danger text-start" id="clearTokenBtn">
+                <i class="fas fa-trash-alt me-3 w-20px"></i>清除 Token
             </button>
         </div>
-        <div class="form-text small mt-2">仅保存于本机 localStorage，不写入源码与仓库；保存后无需刷新即可生效。</div>
+        <div class="form-text small mt-3">仅保存于本机 localStorage，不写入源码与仓库；保存后无需刷新即可生效。</div>
     </div>
 </div>`;
-        document.body.appendChild(div);
+        document.body.appendChild(dialog);
 
-        // Clean up residual backdrop on hide
-        div.addEventListener('hidden.bs.offcanvas', () => {
-            document.querySelectorAll('.offcanvas-backdrop').forEach(el => el.remove());
-            document.body.classList.remove('offcanvas-open');
-            document.body.style.removeProperty('overflow');
-            document.body.style.removeProperty('padding-right');
-        });
     };
 
     // --- GitHub Token 注入面板 ---
@@ -185,10 +178,10 @@
         if (!el) return;
         const token = localStorage.getItem(TOKEN_KEY);
         if (token) {
-            el.className = 'alert alert-success py-2 small mb-2';
+            el.className = 'alert theme-success py-3 small mb-3';
             el.innerHTML = `<i class="fas fa-check-circle me-1"></i>已配置：${escapeHtml(maskToken(token))}`;
         } else {
-            el.className = 'alert alert-warning py-2 small mb-2';
+            el.className = 'alert theme-warning py-3 small mb-3';
             el.innerHTML = '<i class="fas fa-exclamation-triangle me-1"></i>未配置，无法同步到 GitHub';
         }
     };
@@ -233,7 +226,7 @@
         };
 
         // 打开面板时刷新（覆盖其他标签页改动），storage 事件用于跨标签页实时同步
-        document.getElementById('logOffcanvas').addEventListener('show.bs.offcanvas', refreshTokenStatus);
+        document.getElementById('logOffcanvas').addEventListener('show.bs.drawer', refreshTokenStatus);
         window.addEventListener('storage', e => { if (e.key === TOKEN_KEY) refreshTokenStatus(); });
 
         refreshTokenStatus();

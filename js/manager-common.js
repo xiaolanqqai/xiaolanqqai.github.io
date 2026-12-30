@@ -64,7 +64,7 @@ class ManagerCommon {
                 overlay = document.createElement('div');
                 overlay.className = 'sync-lock-overlay';
                 overlay.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);color:white;display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:1000;border-radius:inherit;backdrop-filter:blur(2px);transition:opacity 0.3s ease;pointer-events:all;';
-                overlay.innerHTML = '<i class="fas fa-clock mb-2" style="font-size:1.5rem"></i><div class="sync-lock-text" style="font-weight:bold"></div><small style="opacity:0.8">同步功能冷却中</small>';
+                overlay.innerHTML = '<i class="fas fa-clock mb-3" style="font-size:1.5rem"></i><div class="sync-lock-text" style="font-weight:bold"></div><small style="opacity:0.8">同步功能冷却中</small>';
                 container.appendChild(overlay);
             }
             this.updateSyncOverlay(remainingMs, overlay);
@@ -130,7 +130,7 @@ class ManagerCommon {
     initLogSystem() {
         this.logContainer = document.getElementById('logContainer') || document.getElementById('log-container');
         if (!this.logContainer && !document.querySelector('[data-no-log-system]')) {
-            const body = document.querySelector('#logOffcanvas .offcanvas-body');
+            const body = document.querySelector('#logOffcanvas .drawer-body');
             if (body) {
                 this.logContainer = document.createElement('div');
                 this.logContainer.id = 'logContainer';

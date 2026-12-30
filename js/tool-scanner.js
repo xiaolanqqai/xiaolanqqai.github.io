@@ -408,7 +408,7 @@
             if (!this.status) {
                 return;
             }
-            this.status.className = `alert shadow tool-status alert-${type}`;
+            this.status.className = `alert theme-${type} shadow tool-status`;
             this.status.textContent = message;
         }
 
@@ -418,7 +418,7 @@
 
             if (!groupedResults.length) {
                 this.results.innerHTML = `
-                    <div class="alert alert-secondary shadow-sm mb-0">
+                    <div class="alert theme-secondary shadow-sm mb-0">
                         ${restored ? '没有可恢复的历史结果，请点击“开始搜索”。' : '搜索结果会显示在这里。'}
                     </div>
                 `;

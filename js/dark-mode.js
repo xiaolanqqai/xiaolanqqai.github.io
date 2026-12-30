@@ -49,7 +49,7 @@ if (typeof DarkMode === 'undefined') {
 
             const btn = document.createElement('button');
             btn.id = this.btnId;
-            btn.className = 'btn btn-sm btn-outline-secondary rounded-circle shadow';
+            btn.className = 'btn btn-sm btn-outline theme-secondary rounded-circle shadow';
             btn.style.cssText = 'position: fixed; top: 20px; right: 20px; z-index: 9999; width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(5px); background-color: rgba(255,255,255,0.1); border: 1px solid var(--border-color, #ccc);';
             btn.setAttribute('aria-label', '切换主题');
 

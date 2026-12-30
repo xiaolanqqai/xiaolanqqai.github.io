@@ -1,9 +1,19 @@
 {
   "dependencies": {
-    "bootstrap": "Bootstrap_v5.3.2",
+    "bootstrap": "Bootstrap_v6.0.0-alpha.2",
     "site_data": "网站数据_2026.10.15"
   },
   "versions": [
+    {
+      "name": "BETA 5.0",
+      "date": "2026-12-30",
+      "changes": [
+        "1：UI 框架升级 Bootstrap 5.3.2 → 6.0.0-alpha.2：`css/bootstrap.min.css`、`js/bootstrap.bundle.min.js` 全部替换为 v6 dist 产物，脚本改为 ES Module 加载并由模块桥暴露 `window.bootstrap`",
+        "2：组件迁移：14 个 Modal 弹窗改为原生 `&lt;dialog class=\"dialog\"&gt;`（`.dialog-header/body/footer/title`、`data-bs-toggle=\"dialog\"`、`*.bs.dialog`、JS `Dialog`）；操作日志侧栏 Offcanvas 改为 `&lt;dialog class=\"drawer drawer-end\"&gt;`；按钮/提示条/徽章改用 `.btn-solid/.btn-outline/.btn-subtle` + `.theme-*` 组合",
+        "3：工具类与响应式语法迁移：`.text-muted/.text-danger` → `.fg-*`、`.form-select` → `.form-control`、`.form-check-input` → `.check`、`.spinner-grow-sm` → `spinner-sm`、`.fs-1/.fs-6` → `.fs-4xl/.fs-md`、响应式类 `col-md-*` → `md:col-*`，间距/圆角按 v6 刻度等价映射保持视觉一致",
+        "4：自定义样式适配 v6 `@layer` 与 `color-scheme`：暗色主题同步 `color-scheme: light/dark`，使 v6 `light-dark()` 主题变量跟随站点主题；弹窗/抽屉/表单/徽章选择器更新为 v6 类名"
+      ]
+    },
     {
       "name": "BETA 4.6.9",
       "date": "2026-11-13",

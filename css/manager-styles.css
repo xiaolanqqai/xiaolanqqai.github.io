@@ -63,20 +63,20 @@
 }
 
 /* === Dark Mode Component Overrides === */
-[data-theme="dark"] .offcanvas,
-[data-theme="dark"] .modal-content { background-color: var(--bg-secondary); color: var(--text-primary) }
-[data-theme="dark"] .offcanvas-header,
-[data-theme="dark"] .modal-header,
-[data-theme="dark"] .modal-footer { border-color: var(--border-color) }
-[data-theme="dark"] .modal-content { border: 1px solid var(--border-color) }
+[data-theme="dark"] .drawer,
+[data-theme="dark"] .dialog { background-color: var(--bg-secondary); color: var(--text-primary) }
+[data-theme="dark"] .drawer-header,
+[data-theme="dark"] .dialog-header,
+[data-theme="dark"] .dialog-footer { border-color: var(--border-color) }
+[data-theme="dark"] .dialog { border: 1px solid var(--border-color) }
 [data-theme="dark"] .bg-light { background-color: var(--bg-light) !important }
 [data-theme="dark"] .bg-info { background-color: var(--info-color) !important; color: var(--text-light) !important }
 [data-theme="dark"] .log-item { border-bottom-color: var(--border-color) }
-[data-theme="dark"] .offcanvas-header .btn-close,
-[data-theme="dark"] .modal-header .btn-close { filter: invert(1) grayscale(100%) brightness(200%) }
+[data-theme="dark"] .drawer-header .btn-close,
+[data-theme="dark"] .dialog-header .btn-close { filter: invert(1) grayscale(100%) brightness(200%) }
 
 /* === Base === */
-* { margin: 0; padding: 0; box-sizing: border-box }
+*, *::before, *::after { box-sizing: border-box }
 html { scroll-behavior: smooth }
 
 body {
@@ -121,7 +121,7 @@ body {
 }
 
 .input-error { border-color: var(--danger-color) !important; box-shadow: 0 0 0 0.2rem rgba(255,59,48,0.25) !important }
-.modal-dialog { margin-top: 15vh }
+.dialog { margin-top: 15vh }
 .site-card { cursor: pointer; user-select: none }
 
 /* Progress */
@@ -578,10 +578,7 @@ body {
 .data-status.has-data { background-color: rgba(52,199,89,0.08); border-color: var(--success-color); color: var(--success-color) }
 
 /* Alert Info in Apple style */
-.alert-info { border-left: 4px solid var(--info-color); background-color: rgba(90,200,250,0.08) !important }
-
-/* Spinner */
-.spinner-grow-sm { width: .75rem; height: .75rem }
+.alert.theme-info { border-left: 4px solid var(--info-color); background-color: rgba(90,200,250,0.08) !important }
 
 /* Version Changes */
 .version-changes .border-bottom { border-color: var(--border-color) !important; padding: 4px 0 }

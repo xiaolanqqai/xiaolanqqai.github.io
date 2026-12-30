@@ -13,19 +13,19 @@
 <body class="manager-body">
     <div class="container container-main">
         <!-- GitHub 同步功能卡片 -->
-        <div class="manager-card mb-4 border-primary">
-            <div class="manager-card-header bg-primary text-white d-flex justify-content-between align-items-center">
-                <h5 class="mb-0"><i class="fab fa-github me-2"></i>GitHub 云端同步</h5>
+        <div class="manager-card mb-7 border-primary">
+            <div class="manager-card-header fg-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fab fa-github me-3"></i>GitHub 云端同步</h5>
             </div>
             <div class="manager-card-body">
                 <div class="row align-items-center">
-                    <div class="col-md-8">
-                        <p class="mb-0 text-muted small">
+                    <div class="md:col-8">
+                        <p class="mb-0 fg-secondary small">
                             直接同步发现的网站数据和您的个人收藏到 GitHub 仓库。
                         </p>
                     </div>
-                    <div class="col-md-4 text-end">
-                        <button id="syncToGithubBtn" class="btn btn-primary">
+                    <div class="md:col-4 text-end">
+                        <button id="syncToGithubBtn" class="btn btn-solid theme-primary">
                             <i class="fas fa-cloud-upload-alt me-1"></i> 立即同步
                         </button>
                     </div>
@@ -34,7 +34,7 @@
         </div>
 
         <!-- 标签页切换 -->
-        <div class="mb-4">
+        <div class="mb-7">
             <ul class="nav nav-tabs" id="exploreTabs" role="tablist">
                 <li class="nav-item" role="presentation">
                     <button class="nav-link active" id="favorites-tab" data-bs-toggle="tab" data-bs-target="#favorites"
@@ -48,36 +48,36 @@
         </div>
 
         <!-- 工具箱模块 -->
-        <div class="manager-card mb-4">
+        <div class="manager-card mb-7">
             <div class="manager-card-header d-flex justify-content-between align-items-center">
-                <h5 class="mb-0"><i class="fas fa-bookmark me-2"></i>浏览器收藏夹</h5>
+                <h5 class="mb-0"><i class="fas fa-bookmark me-3"></i>浏览器收藏夹</h5>
                 <div class="btn-group">
-                    <button id="syncLocalBtn" class="btn btn-sm btn-outline-primary">
+                    <button id="syncLocalBtn" class="btn btn-sm btn-outline theme-primary">
                         <i class="fas fa-sync me-1"></i> 本地同步
                     </button>
-                    <button id="importBookmarksBtn" class="btn btn-sm btn-primary">
+                    <button id="importBookmarksBtn" class="btn btn-sm btn-solid theme-primary">
                         <i class="fas fa-file-import me-1"></i> 导入 HTML
                     </button>
-                    <button id="refreshBookmarks" class="btn btn-sm btn-light">
+                    <button id="refreshBookmarks" class="btn btn-sm btn-subtle theme-secondary">
                         <i class="fas fa-sync-alt"></i> 刷新
                     </button>
                 </div>
                 <input type="file" id="importBookmarksFile" accept=".html" style="display:none">
             </div>
             <div class="manager-card-body">
-                <div class="alert alert-info py-2 mb-3 small">
+                <div class="alert theme-info py-3 mb-5 small">
                     <i class="fas fa-info-circle me-1"></i>
                     由于浏览器安全限制，无法直接访问收藏夹。您可以：<br>
                     1. 运行本地脚本 <code>node scripts/get_bookmarks.js</code> 自动同步（推荐）；<br>
                     2. 在浏览器中将收藏夹导出为 <strong>HTML 文件</strong>，然后点击“导入”按钮。
                 </div>
-                <p class="text-muted mb-3 small">以下是已导入的收藏网站，按文件夹分类显示：</p>
+                <p class="fg-secondary mb-5 small">以下是已导入的收藏网站，按文件夹分类显示：</p>
 
                 <!-- 收藏夹内容将由JavaScript动态生成 -->
                 <div id="bookmarksContainer">
-                    <div class="text-center py-5">
-                        <i class="fas fa-bookmark fa-3x text-muted mb-3"></i>
-                        <p class="text-muted">点击上方“导入”按钮上传浏览器导出的 HTML 收藏夹文件</p>
+                    <div class="text-center py-12">
+                        <i class="fas fa-bookmark fa-3x fg-secondary mb-5"></i>
+                        <p class="fg-secondary">点击上方“导入”按钮上传浏览器导出的 HTML 收藏夹文件</p>
                     </div>
                 </div>
             </div>
@@ -89,8 +89,8 @@
             <!-- 收藏标签页 -->
             <div class="tab-pane fade show active" id="favorites" role="tabpanel" aria-labelledby="favorites-tab">
                 <div class="favorites-list" id="favoritesList">
-                    <div class="alert alert-info text-center p-5">
-                        <i class="fas fa-star text-warning mb-3 fs-1"></i>
+                    <div class="alert theme-info text-center p-12">
+                        <i class="fas fa-star text-warning mb-5 fs-4xl"></i>
                         <h4>还没有收藏网站</h4>
                         <p class="mb-0">从您的浏览器收藏夹导入，或在导航页点击收藏</p>
                     </div>
@@ -101,17 +101,17 @@
             <div class="tab-pane fade" id="history" role="tabpanel" aria-labelledby="history-tab">
                 <div class="manager-card border-info">
                     <div
-                        class="manager-card-header bg-info text-white d-flex justify-content-between align-items-center">
-                        <h5 class="mb-0"><i class="fas fa-history me-2"></i>最近点击 (点击次数 ≥ 2)</h5>
+                        class="manager-card-header bg-info fg-white d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="fas fa-history me-3"></i>最近点击 (点击次数 ≥ 2)</h5>
                         <div class="btn-group">
-                            <button id="selectAllHistory" class="btn btn-sm btn-light">全选</button>
-                            <button id="generateHistoryBtn" class="btn btn-sm btn-primary">生成 History 类目</button>
+                            <button id="selectAllHistory" class="btn btn-sm btn-subtle theme-secondary">全选</button>
+                            <button id="generateHistoryBtn" class="btn btn-sm btn-solid theme-primary">生成 History 类目</button>
                         </div>
                     </div>
                     <div class="manager-card-body p-0">
                         <div class="table-responsive">
                             <table class="table table-hover mb-0" id="historyTable">
-                                <thead class="table-light">
+                                <thead>
                                     <tr>
                                         <th width="40"><input type="checkbox" id="historyMainCheckbox"></th>
                                         <th>网站标题</th>
@@ -122,14 +122,14 @@
                                 <tbody id="historyList">
                                     <!-- 历史记录将在这里动态生成 -->
                                     <tr>
-                                        <td colspan="4" class="text-center py-4">
-                                            <i class="fas fa-spinner fa-spin me-2"></i>正在加载历史记录...
+                                        <td colspan="4" class="text-center py-7">
+                                            <i class="fas fa-spinner fa-spin me-3"></i>正在加载历史记录...
                                         </td>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
-                        <div id="historyPagination" class="p-3 d-flex justify-content-center"></div>
+                        <div id="historyPagination" class="p-5 d-flex justify-content-center"></div>
                     </div>
                 </div>
             </div>
@@ -193,9 +193,9 @@
 
                 if (favorites.length === 0) {
                     container.innerHTML = `
-                        <div class="alert alert-info text-center p-5">
-                            <i class="fas fa-star text-warning mb-2 fs-3r"></i>
-                            <h4 class="mt-2">还没有收藏网站</h4>
+                        <div class="alert theme-info text-center p-12">
+                            <i class="fas fa-star text-warning mb-3 fs-3r"></i>
+                            <h4 class="mt-3">还没有收藏网站</h4>
                             <p class="mb-0">从您的浏览器收藏夹导入，或在导航页点击收藏</p>
                         </div>
                     `;
@@ -206,19 +206,19 @@
 
                 favorites.forEach(site => {
                     const listItem = document.createElement('div');
-                    listItem.className = 'list-group-item favorites-list-item p-4';
+                    listItem.className = 'list-group-item favorites-list-item p-7';
 
                     listItem.innerHTML = `
                         <div class="d-flex justify-content-between align-items-center">
                             <div>
                                 <h5 class="mb-1">${escapeHtml(site.name || site.title || '未命名')}</h5>
-                                <p class="mb-0 text-muted">${escapeHtml(site.description || site.url)}</p>
+                                <p class="mb-0 fg-secondary">${escapeHtml(site.description || site.url)}</p>
                             </div>
                             <div>
-                                <a href="${safeUrl(site.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary me-2">
+                                <a href="${safeUrl(site.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline theme-primary me-3">
                                     <i class="fas fa-external-link-alt"></i>
                                 </a>
-                                <button class="btn btn-sm btn-outline-danger remove-favorite" data-id="${site.id}">
+                                <button class="btn btn-sm btn-outline theme-danger remove-favorite" data-id="${site.id}">
                                     <i class="fas fa-trash-alt"></i>
                                 </button>
                             </div>
@@ -291,7 +291,7 @@
                 const paginationContainer = document.getElementById('historyPagination');
 
                 if (historyRecords.length === 0) {
-                    container.innerHTML = `<tr><td colspan="4" class="text-center py-4 text-muted">暂无点击次数超过2次的记录</td></tr>`;
+                    container.innerHTML = `<tr><td colspan="4" class="text-center py-7 fg-secondary">暂无点击次数超过2次的记录</td></tr>`;
                     paginationContainer.innerHTML = '';
                     return;
                 }
@@ -309,7 +309,7 @@
                         <td><input type="checkbox" class="history-item-checkbox" data-url="${escapeHtml(record.url)}" data-title="${escapeHtml(record.title)}" data-count="${escapeHtml(record.count)}"></td>
                         <td class="text-truncate" style="max-width: 200px;" title="${escapeHtml(record.title)}">${escapeHtml(record.title)}</td>
                         <td class="text-truncate" style="max-width: 300px;"><a href="${safeUrl(record.url)}" target="_blank" rel="noopener noreferrer" class="history-link">${escapeHtml(record.url)}</a></td>
-                        <td><span class="badge bg-info">${record.count}</span></td>
+                        <td><span class="badge theme-info">${record.count}</span></td>
                     `;
 
                     // 点击行时打开链接（排除点击复选框和链接本身的情况）
@@ -502,9 +502,9 @@
 
                 if (!bookmarks || !bookmarks.children || bookmarks.children.length === 0) {
                     container.innerHTML = `
-                        <div class="text-center py-5">
-                            <i class="fas fa-bookmark fa-3x text-muted mb-3"></i>
-                            <p class="text-muted">暂无导入的数据，请点击上方“导入”按钮</p>
+                        <div class="text-center py-12">
+                            <i class="fas fa-bookmark fa-3x fg-secondary mb-5"></i>
+                            <p class="fg-secondary">暂无导入的数据，请点击上方“导入”按钮</p>
                         </div>
                     `;
                     return;
@@ -523,7 +523,7 @@
                             folderHeader.innerHTML = `
                                 <i class="fas fa-chevron-right"></i>
                                 <span>${item.title}</span>
-                                <span class="ms-2 badge bg-primary rounded-pill">${item.children.length}</span>
+                                <span class="ms-3 badge theme-primary rounded-pill">${item.children.length}</span>
                             `;
 
                             const bookmarkItemsContainer = document.createElement('div');
@@ -657,9 +657,9 @@
                 if (savedBookmarks) {
                     // 显示加载状态
                     container.innerHTML = `
-                        <div class="text-center py-5">
-                            <div class="spinner-border text-primary mb-3" role="status"></div>
-                            <p class="text-muted">正在刷新收藏夹...</p>
+                        <div class="text-center py-12">
+                            <div class="spinner-border text-primary mb-5" role="status"></div>
+                            <p class="fg-secondary">正在刷新收藏夹...</p>
                         </div>
                     `;
 

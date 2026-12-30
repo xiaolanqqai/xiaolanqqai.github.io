@@ -15,20 +15,20 @@
 <body class="manager-body">
     <div class="container container-main">
         <!-- 版本信息 -->
-        <div class="version-info p-3 mb-3">
+        <div class="version-info p-5 mb-5">
             <div class="d-flex justify-content-between align-items-center">
                 <div>
-                    <h5 class="mb-2"><i class="fas fa-code-branch me-2"></i>版本信息</h5>
+                    <h5 class="mb-3"><i class="fas fa-code-branch me-3"></i>版本信息</h5>
                     <div>
-                        <span class="badge bg-light text-dark me-2">Web版本: <span id="currentWebVol">-</span></span>
-                        <span class="badge bg-light text-dark">数据版本: <span id="currentWebData">-</span></span>
+                        <span class="badge theme-secondary me-3">Web版本: <span id="currentWebVol">-</span></span>
+                        <span class="badge theme-secondary">数据版本: <span id="currentWebData">-</span></span>
                     </div>
                 </div>
-                <div class="d-flex gap-2">
-                    <button id="syncVersionBtn" class="btn btn-primary btn-sm">
+                <div class="d-flex gap-3">
+                    <button id="syncVersionBtn" class="btn btn-solid theme-primary btn-sm">
                         <i class="fas fa-sync me-1"></i>同步最新
                     </button>
-                    <button class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#versionModal">
+                    <button class="btn btn-subtle theme-secondary btn-sm" data-bs-toggle="dialog" data-bs-target="#versionModal">
                         <i class="fas fa-edit me-1"></i>编辑版本
                     </button>
                 </div>
@@ -36,82 +36,82 @@
         </div>
 
         <!-- 页面选择器 -->
-        <div class="bg-light rounded p-3 mb-4">
-            <h5 class="mb-3">选择要管理的页面:</h5>
-            <div class="d-flex flex-wrap gap-2">
-                <button type="button" class="btn btn-outline-primary fs-085r active page-btn" data-page="index">主页
+        <div class="bg-light rounded p-5 mb-7">
+            <h5 class="mb-5">选择要管理的页面:</h5>
+            <div class="d-flex flex-wrap gap-3">
+                <button type="button" class="btn btn-outline theme-primary fs-085r active page-btn" data-page="index">主页
                     (index.html)</button>
-                <button type="button" class="btn btn-outline-primary fs-085r page-btn" data-page="more">更多页面
+                <button type="button" class="btn btn-outline theme-primary fs-085r page-btn" data-page="more">更多页面
                     (More.html)</button>
-                <button type="button" class="btn btn-outline-primary fs-085r page-btn" data-page="dd">DD页面
+                <button type="button" class="btn btn-outline theme-primary fs-085r page-btn" data-page="dd">DD页面
                     (DD.html)</button>
-                <button type="button" class="btn btn-outline-primary fs-085r page-btn" data-page="download">下载页面
+                <button type="button" class="btn btn-outline theme-primary fs-085r page-btn" data-page="download">下载页面
                     (Download.html)</button>
-                <button type="button" class="btn btn-outline-primary fs-085r page-btn" data-page="develop">开发页面
+                <button type="button" class="btn btn-outline theme-primary fs-085r page-btn" data-page="develop">开发页面
                     (Develop.html)</button>
             </div>
         </div>
 
         <!-- 功能卡片 -->
-        <div class="row mb-4 g-3">
-            <div class="col-lg-2 col-md-4 col-sm-6">
+        <div class="row mb-7 g-5">
+            <div class="lg:col-2 md:col-4 sm:col-6">
                 <div class="card feature-card h-100">
                     <div class="card-body text-center d-flex flex-column">
-                        <div class="text-primary mb-3 feature-icon"><i class="fas fa-file-upload"></i></div>
+                        <div class="text-primary mb-5 feature-icon"><i class="fas fa-file-upload"></i></div>
                         <h6>上传JSON</h6>
                         <p class="flex-grow-1 xsmall">从设备上传JSON文件</p>
-                        <button class="btn btn-sm manager-btn-primary mt-2" data-bs-toggle="modal"
+                        <button class="btn btn-sm manager-btn-primary mt-3" data-bs-toggle="dialog"
                             data-bs-target="#uploadModal">
                             <i class="fas fa-upload me-1"></i>上传
                         </button>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-2 col-md-4 col-sm-6">
+            <div class="lg:col-2 md:col-4 sm:col-6">
                 <div class="card feature-card h-100">
                     <div class="card-body text-center d-flex flex-column">
-                        <div class="text-success mb-3 feature-icon"><i class="fas fa-database"></i></div>
+                        <div class="text-success mb-5 feature-icon"><i class="fas fa-database"></i></div>
                         <h6>本地加载</h6>
                         <p class="flex-grow-1 xsmall">从本地JSON加载数据</p>
-                        <button id="loadFromLocalBtn" class="btn btn-sm manager-btn-success mt-2">
+                        <button id="loadFromLocalBtn" class="btn btn-sm manager-btn-success mt-3">
                             <i class="fas fa-download me-1"></i>加载
                         </button>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-2 col-md-4 col-sm-6">
+            <div class="lg:col-2 md:col-4 sm:col-6">
                 <div class="card feature-card h-100">
                     <div class="card-body text-center d-flex flex-column">
-                        <div class="text-info mb-3 feature-icon"><i class="fas fa-save"></i></div>
+                        <div class="text-info mb-5 feature-icon"><i class="fas fa-save"></i></div>
                         <h6>下载数据</h6>
                         <p class="flex-grow-1 xsmall">保存并下载JSON文件</p>
-                        <button id="saveBtn" class="btn btn-sm manager-btn-primary mt-2">
+                        <button id="saveBtn" class="btn btn-sm manager-btn-primary mt-3">
                             <i class="fas fa-save me-1"></i>下载
                         </button>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-4 col-md-8 col-sm-12">
+            <div class="lg:col-4 md:col-8 sm:col-12">
                 <div class="card feature-card h-100 border-primary shadow-sm">
                     <div class="card-body text-center d-flex flex-column">
-                        <div class="text-primary mb-3 feature-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                        <div class="text-primary mb-5 feature-icon"><i class="fas fa-cloud-upload-alt"></i></div>
                         <h6>GitHub 云端保存</h6>
                         <p class="flex-grow-1 xsmall">直接将更改提交到 GitHub 仓库，实现动态更新</p>
-                        <div class="d-flex gap-2">
-                            <button id="githubSaveBtn" class="btn btn-sm btn-primary mt-2 flex-grow-1">
+                        <div class="d-flex gap-3">
+                            <button id="githubSaveBtn" class="btn btn-sm btn-solid theme-primary mt-3 flex-grow-1">
                                 <i class="fas fa-cloud-upload-alt me-1"></i>同步到 GitHub
                             </button>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-2 col-md-4 col-sm-6">
+            <div class="lg:col-2 md:col-4 sm:col-6">
                 <div class="card feature-card h-100">
                     <div class="card-body text-center d-flex flex-column">
-                        <div class="text-warning mb-3 feature-icon"><i class="fas fa-trash-alt"></i></div>
+                        <div class="text-warning mb-5 feature-icon"><i class="fas fa-trash-alt"></i></div>
                         <h6>清空数据</h6>
                         <p class="flex-grow-1 xsmall">清除当前已加载的所有数据</p>
-                        <button id="clearDataBtn" class="btn btn-sm manager-btn-warning mt-2">
+                        <button id="clearDataBtn" class="btn btn-sm manager-btn-warning mt-3">
                             <i class="fas fa-broom me-1"></i>清空
                         </button>
                     </div>
@@ -120,42 +120,42 @@
         </div>
 
         <!-- 主要管理区域 -->
-        <div class="card manager-card mb-4">
-            <div class="card-header manager-card-header d-flex justify-content-between align-items-center py-3">
+        <div class="card manager-card mb-7">
+            <div class="card-header manager-card-header flex-row d-flex justify-content-between align-items-center py-5">
                 <span id="currentPageTitle" class="fw-bold">主页 - 导航选项卡管理</span>
                 <div>
-                    <button id="addTabBtn" class="btn btn-sm btn-outline-light">
+                    <button id="addTabBtn" class="btn btn-sm btn-outline theme-inverse">
                         <i class="fas fa-plus me-1"></i>添加选项卡
                     </button>
                 </div>
             </div>
             <div class="card-body">
-                <div class="alert alert-info mb-4">
+                <div class="alert theme-info mb-7">
                     <strong>使用说明：</strong> 您可以在此页面管理导航选项卡和其中的网站链接。修改后请点击"保存数据"按钮。
                 </div>
 
-                <ul class="nav nav-tabs manager-nav-tabs mb-4" id="navTabs" role="tablist"></ul>
+                <ul class="nav nav-tabs manager-nav-tabs mb-7" id="navTabs" role="tablist"></ul>
                 <div class="tab-content" id="navTabContent"></div>
 
                 <!-- 特殊栏目管理区域 -->
                 <div id="specialSection">
-                    <div class="special-section p-3 mb-3">
+                    <div class="special-section p-5 mb-5">
                         <div class="d-flex justify-content-between align-items-center">
                             <div>
-                                <h5 class="mb-2"><i class="fas fa-lock me-2"></i>特殊隐藏栏目管理 - 小日本ポートエロ</h5>
+                                <h5 class="mb-3"><i class="fas fa-lock me-3"></i>特殊隐藏栏目管理 - 小日本ポートエロ</h5>
                                 <div>
-                                    <span class="badge me-2">触发代码: 001</span>
+                                    <span class="badge me-3">触发代码: 001</span>
                                     <span class="badge">在More页面中默认隐藏</span>
                                 </div>
                             </div>
                             <div>
-                                <button id="addSpecialSiteBtn" class="btn btn-light btn-sm">
+                                <button id="addSpecialSiteBtn" class="btn btn-subtle theme-secondary btn-sm">
                                     <i class="fas fa-plus me-1"></i>添加网站
                                 </button>
                             </div>
                         </div>
                     </div>
-                    <div class="sites-container mt-3" id="specialSitesContainer"></div>
+                    <div class="sites-container mt-5" id="specialSitesContainer"></div>
                 </div>
             </div>
         </div>
@@ -164,193 +164,169 @@
 
     <!-- 模态框部分保持不变 -->
     <!-- 版本信息编辑模态框 -->
-    <div class="modal fade" id="versionModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">编辑版本信息</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <form id="versionForm">
-                        <div class="mb-3">
-                            <label for="webVol" class="form-label">Web版本 (web_vol)</label>
-                            <input type="text" class="form-control" id="webVol" placeholder="例如: 1.2.0" required>
-                            <div class="form-text">网站编译版本号</div>
-                        </div>
-                        <div class="mb-3">
-                            <label for="webData" class="form-label">数据版本 (web_data)</label>
-                            <input type="text" class="form-control" id="webData" placeholder="例如: 2024.03.15" required>
-                            <div class="form-text">列表数据版本号</div>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
-                    <button type="button" class="btn manager-btn-primary" id="saveVersionBtn">保存版本信息</button>
-                </div>
-            </div>
+    <dialog class="dialog" id="versionModal">
+<div class="dialog-header">
+            <h5 class="dialog-title">编辑版本信息</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
         </div>
-    </div>
+        <div class="dialog-body">
+            <form id="versionForm">
+                <div class="mb-5">
+                    <label for="webVol" class="form-label">Web版本 (web_vol)</label>
+                    <input type="text" class="form-control" id="webVol" placeholder="例如: 1.2.0" required>
+                    <div class="form-text">网站编译版本号</div>
+                </div>
+                <div class="mb-5">
+                    <label for="webData" class="form-label">数据版本 (web_data)</label>
+                    <input type="text" class="form-control" id="webData" placeholder="例如: 2024.03.15" required>
+                    <div class="form-text">列表数据版本号</div>
+                </div>
+            </form>
+        </div>
+        <div class="dialog-footer">
+            <button type="button" class="btn btn-solid theme-secondary" data-bs-dismiss="dialog">取消</button>
+            <button type="button" class="btn manager-btn-primary" id="saveVersionBtn">保存版本信息</button>
+        </div>
+    </dialog>
 
-    <div class="modal fade" id="uploadModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">上传JSON文件</h5><button type="button" class="btn-close" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
+    <dialog class="dialog dialog-lg" id="uploadModal">
+<div class="dialog-header">
+            <h5 class="dialog-title">上传JSON文件</h5><button type="button" class="btn-close" data-bs-dismiss="dialog"
+                aria-label="Close"></button>
+        </div>
+        <div class="dialog-body">
+            <div class="upload-area" id="dropArea">
+                <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                <h5>拖放JSON文件到这里</h5>
+                <p class="fg-secondary">或者</p>
+                <label for="jsonFile" class="btn manager-btn-primary"><i
+                        class="fas fa-folder-open me-1"></i>选择文件</label>
+                <input type="file" id="jsonFile" accept=".json" class="d-none">
+                <div class="mt-5"><small class="fg-secondary">支持标准的JSON格式文件</small></div>
+            </div>
+            <!-- 上传进度条 -->
+            <div id="uploadProgressContainer" class="d-none mt-5">
+                <div class="d-flex justify-content-between items-center mb-1">
+                    <p class="mb-1">正在处理：<span id="progressFileName"></span></p>
+                    <span id="progressPercentage" class="fg-secondary small">0%</span>
                 </div>
-                <div class="modal-body">
-                    <div class="upload-area" id="dropArea">
-                        <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
-                        <h5>拖放JSON文件到这里</h5>
-                        <p class="text-muted">或者</p>
-                        <label for="jsonFile" class="btn manager-btn-primary"><i
-                                class="fas fa-folder-open me-1"></i>选择文件</label>
-                        <input type="file" id="jsonFile" accept=".json" class="d-none">
-                        <div class="mt-3"><small class="text-muted">支持标准的JSON格式文件</small></div>
-                    </div>
-                    <!-- 上传进度条 -->
-                    <div id="uploadProgressContainer" class="d-none mt-3">
-                        <div class="d-flex justify-content-between items-center mb-1">
-                            <p class="mb-1">正在处理：<span id="progressFileName"></span></p>
-                            <span id="progressPercentage" class="text-muted small">0%</span>
-                        </div>
-                        <div class="progress progress-bar-animation mb-1">
-                            <div id="uploadProgressBar"
-                                class="progress-bar progress-bar-striped progress-bar-animated w-0p" role="progressbar"
-                                aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
-                        </div>
-                        <p id="progressMessage" class="text-sm text-muted">准备中...</p>
-                    </div>
-                    <div id="fileInfo" class="d-none">
-                        <div class="alert alert-success"><i class="fas fa-check-circle me-2"></i><span
-                                id="fileName">已选择文件：</span></div>
-                        <h6 class="mt-4">JSON预览：</h6>
-                        <div class="json-preview" id="jsonPreview"></div>
-                    </div>
+                <div class="progress progress-bar-animation mb-1">
+                    <div id="uploadProgressBar"
+                        class="progress-bar progress-bar-striped progress-bar-animated w-0p" role="progressbar"
+                        aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
-                    <button type="button" class="btn manager-btn-primary" id="confirmUpload" disabled>确认上传</button>
-                </div>
+                <p id="progressMessage" class="text-sm fg-secondary">准备中...</p>
+            </div>
+            <div id="fileInfo" class="d-none">
+                <div class="alert theme-success"><i class="fas fa-check-circle me-3"></i><span
+                        id="fileName">已选择文件：</span></div>
+                <h6 class="mt-7">JSON预览：</h6>
+                <div class="json-preview" id="jsonPreview"></div>
             </div>
         </div>
-    </div>
-    <div class="modal fade" id="addSiteModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">添加新网站</h5><button type="button" class="btn-close" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
+        <div class="dialog-footer">
+            <button type="button" class="btn btn-solid theme-secondary" data-bs-dismiss="dialog">取消</button>
+            <button type="button" class="btn manager-btn-primary" id="confirmUpload" disabled>确认上传</button>
+        </div>
+    </dialog>
+    <dialog class="dialog" id="addSiteModal">
+<div class="dialog-header">
+            <h5 class="dialog-title">添加新网站</h5><button type="button" class="btn-close" data-bs-dismiss="dialog"
+                aria-label="Close"></button>
+        </div>
+        <div class="dialog-body">
+            <!-- 网站图标显示区域 -->
+            <div class="text-center mb-5" id="siteIconPreview">
+                <div id="defaultIcon" class="site-icon-default">
+                    <i class="fas fa-globe fa-3x"></i>
                 </div>
-                <div class="modal-body">
-                    <!-- 网站图标显示区域 -->
-                    <div class="text-center mb-3" id="siteIconPreview">
-                        <div id="defaultIcon" class="site-icon-default">
-                            <i class="fas fa-globe fa-3x"></i>
-                        </div>
-                        <img src="" alt="网站图标" id="siteIconImage" class="site-icon img-fluid d-none">
-                        <div id="loadingIcon" class="site-icon-loading d-none">
-                            <i class="fas fa-spinner fa-spin fa-3x"></i>
-                        </div>
-                    </div>
-                    <form id="addSiteForm">
-                        <input type="hidden" id="editSiteTabIndex">
-                        <input type="hidden" id="editSiteIndex">
-                        <input type="hidden" id="isEditMode" value="false">
-                        <div class="mb-3"><label for="siteName" class="form-label">网站名称</label><input type="text"
-                                class="form-control" id="siteName" required></div>
-                        <div class="mb-3">
-                            <label for="siteUrl" class="form-label">网站地址</label>
-                            <div class="input-group">
-                                <input type="url" class="form-control" id="siteUrl" required>
-                                <button type="button" class="btn btn-outline-secondary" id="clipboardBtn">黏贴</button>
-                            </div>
-                        </div>
-                        <div class="mb-3">
-                            <div class="alert alert-info">
-                                <small><i class="fas fa-info-circle me-1"></i>图标将自动使用:
-                                    https://api.afmax.cn/so/ico/index.php?r=网站地址</small>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
-                    <button type="button" class="btn manager-btn-primary" id="confirmAddSite">添加</button>
+                <img src="" alt="网站图标" id="siteIconImage" class="site-icon img-fluid d-none">
+                <div id="loadingIcon" class="site-icon-loading d-none">
+                    <i class="fas fa-spinner fa-spin fa-3x"></i>
                 </div>
             </div>
+            <form id="addSiteForm">
+                <input type="hidden" id="editSiteTabIndex">
+                <input type="hidden" id="editSiteIndex">
+                <input type="hidden" id="isEditMode" value="false">
+                <div class="mb-5"><label for="siteName" class="form-label">网站名称</label><input type="text"
+                        class="form-control" id="siteName" required></div>
+                <div class="mb-5">
+                    <label for="siteUrl" class="form-label">网站地址</label>
+                    <div class="input-group">
+                        <input type="url" class="form-control" id="siteUrl" required>
+                        <button type="button" class="btn btn-outline theme-secondary" id="clipboardBtn">黏贴</button>
+                    </div>
+                </div>
+                <div class="mb-5">
+                    <div class="alert theme-info">
+                        <small><i class="fas fa-info-circle me-1"></i>图标将自动使用:
+                            https://api.afmax.cn/so/ico/index.php?r=网站地址</small>
+                    </div>
+                </div>
+            </form>
         </div>
-    </div>
+        <div class="dialog-footer">
+            <button type="button" class="btn btn-solid theme-secondary" data-bs-dismiss="dialog">取消</button>
+            <button type="button" class="btn manager-btn-primary" id="confirmAddSite">添加</button>
+        </div>
+    </dialog>
 
     </div>
     </div>
     </div>
 
-    <div class="modal fade" id="addTabModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">添加新选项卡</h5><button type="button" class="btn-close" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <form id="addTabForm">
-                        <div class="mb-3"><label for="tabName" class="form-label">选项卡名称</label><input type="text"
-                                class="form-control" id="tabName" required></div>
-                    </form>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
-                    <button type="button" class="btn btn-primary" id="confirmAddTab">添加</button>
-                </div>
-            </div>
+    <dialog class="dialog" id="addTabModal">
+<div class="dialog-header">
+            <h5 class="dialog-title">添加新选项卡</h5><button type="button" class="btn-close" data-bs-dismiss="dialog"
+                aria-label="Close"></button>
         </div>
-    </div>
-    <div class="modal fade" id="confirmClearModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">确认清空数据</h5><button type="button" class="btn-close" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="alert alert-warning">
-                        <i class="fas fa-exclamation-triangle me-2"></i>您确定要清空所有已加载的导航数据吗？此操作不可撤销！
-                    </div>
-                    <p class="mt-3">当前页面: <span id="currentPageName">主页</span></p>
-                    <p>将删除所有选项卡和网站数据</p>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
-                    <button type="button" class="btn btn-warning" id="confirmClear">确认清空</button>
-                </div>
-            </div>
+        <div class="dialog-body">
+            <form id="addTabForm">
+                <div class="mb-5"><label for="tabName" class="form-label">选项卡名称</label><input type="text"
+                        class="form-control" id="tabName" required></div>
+            </form>
         </div>
-    </div>
-    <div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">确认删除</h5><button type="button" class="btn-close" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="alert alert-warning">
-                        <i class="fas fa-exclamation-triangle me-2"></i>您确定要删除这个网站吗？此操作不可撤销！
-                    </div>
-                    <p class="mt-3">网站名称: <span id="deleteSiteName"></span></p>
-                </div>
-                <div class="modal-footer">
-                    <input type="hidden" id="deleteTabIndex">
-                    <input type="hidden" id="deleteSiteIndex">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
-                    <button type="button" class="btn btn-danger" id="confirmDelete">确认删除</button>
-                </div>
-            </div>
+        <div class="dialog-footer">
+            <button type="button" class="btn btn-solid theme-secondary" data-bs-dismiss="dialog">取消</button>
+            <button type="button" class="btn btn-solid theme-primary" id="confirmAddTab">添加</button>
         </div>
-    </div>
+    </dialog>
+    <dialog class="dialog" id="confirmClearModal">
+<div class="dialog-header">
+            <h5 class="dialog-title">确认清空数据</h5><button type="button" class="btn-close" data-bs-dismiss="dialog"
+                aria-label="Close"></button>
+        </div>
+        <div class="dialog-body">
+            <div class="alert theme-warning">
+                <i class="fas fa-exclamation-triangle me-3"></i>您确定要清空所有已加载的导航数据吗？此操作不可撤销！
+            </div>
+            <p class="mt-5">当前页面: <span id="currentPageName">主页</span></p>
+            <p>将删除所有选项卡和网站数据</p>
+        </div>
+        <div class="dialog-footer">
+            <button type="button" class="btn btn-solid theme-secondary" data-bs-dismiss="dialog">取消</button>
+            <button type="button" class="btn btn-solid theme-warning" id="confirmClear">确认清空</button>
+        </div>
+    </dialog>
+    <dialog class="dialog" id="deleteConfirmModal">
+<div class="dialog-header">
+            <h5 class="dialog-title">确认删除</h5><button type="button" class="btn-close" data-bs-dismiss="dialog"
+                aria-label="Close"></button>
+        </div>
+        <div class="dialog-body">
+            <div class="alert theme-warning">
+                <i class="fas fa-exclamation-triangle me-3"></i>您确定要删除这个网站吗？此操作不可撤销！
+            </div>
+            <p class="mt-5">网站名称: <span id="deleteSiteName"></span></p>
+        </div>
+        <div class="dialog-footer">
+            <input type="hidden" id="deleteTabIndex">
+            <input type="hidden" id="deleteSiteIndex">
+            <button type="button" class="btn btn-solid theme-secondary" data-bs-dismiss="dialog">取消</button>
+            <button type="button" class="btn btn-solid theme-danger" id="confirmDelete">确认删除</button>
+        </div>
+    </dialog>
 
     <script>
         // 全局变量
@@ -467,7 +443,7 @@
         document.addEventListener('DOMContentLoaded', function () {
             const addSiteModalElement = document.getElementById('addSiteModal');
             if (addSiteModalElement) {
-                addSiteModalElement.addEventListener('shown.bs.modal', function () {
+                addSiteModalElement.addEventListener('shown.bs.dialog', function () {
                     setTimeout(() => {
                         const siteIconImage = document.getElementById('siteIconImage');
                         const defaultIcon = document.getElementById('defaultIcon');
@@ -539,10 +515,10 @@
         const addSpecialSiteBtn = document.getElementById('addSpecialSiteBtn');
         const specialSitesContainer = document.getElementById('specialSitesContainer');
 
-        // 其他变量声明
+        // 其他变量声明（Dialog 实例在 DOMContentLoaded 后创建，此时模块脚本已注入 window.bootstrap）
         const addSiteModalElement = document.getElementById('addSiteModal');
-        const addSiteModal = new bootstrap.Modal(addSiteModalElement);
-        const uploadModal = new bootstrap.Modal(document.getElementById('uploadModal'));
+        let addSiteModal = null;
+        let uploadModal = null;
         const confirmAddSite = document.getElementById('confirmAddSite');
         const confirmEditSite = document.getElementById('confirmEditSite');
         const confirmUpload = document.getElementById('confirmUpload');
@@ -552,13 +528,13 @@
         const fileName = document.getElementById('fileName');
         const jsonPreview = document.getElementById('jsonPreview');
         const clearDataBtn = document.getElementById('clearDataBtn');
-        const confirmClearModal = new bootstrap.Modal(document.getElementById('confirmClearModal'));
+        let confirmClearModal = null;
         const confirmClearBtn = document.getElementById('confirmClear');
         const currentPageName = document.getElementById('currentPageName');
-        const deleteConfirmModal = new bootstrap.Modal(document.getElementById('deleteConfirmModal'));
+        let deleteConfirmModal = null;
         const confirmDeleteBtn = document.getElementById('confirmDelete');
         const deleteSiteName = document.getElementById('deleteSiteName');
-        const addTabModal = new bootstrap.Modal(document.getElementById('addTabModal'));
+        let addTabModal = null;
         const confirmAddTabBtn = document.getElementById('confirmAddTab');
 
         // GitHub API 相关变量
@@ -576,6 +552,11 @@
         };
 
         document.addEventListener('DOMContentLoaded', function () {
+            addSiteModal = new bootstrap.Dialog(addSiteModalElement);
+            uploadModal = new bootstrap.Dialog(document.getElementById('uploadModal'));
+            confirmClearModal = new bootstrap.Dialog(document.getElementById('confirmClearModal'));
+            deleteConfirmModal = new bootstrap.Dialog(document.getElementById('deleteConfirmModal'));
+            addTabModal = new bootstrap.Dialog(document.getElementById('addTabModal'));
             // 页面加载时尝试从本地JSON文件加载数据
             loadFromJsonFile();
             setupEventListeners();
@@ -634,12 +615,14 @@
         const confirmFixUrls = document.getElementById('confirmFixUrls');
         const pingResults = document.getElementById('pingResults');
 
-        // 安全初始化模态框
+        // 安全初始化模态框（延迟到 DOMContentLoaded，避免模块脚本尚未就绪）
         let urlFixModal = null;
         const urlFixModalElem = document.getElementById('urlFixModal');
-        if (urlFixModalElem) {
-            urlFixModal = new bootstrap.Modal(urlFixModalElem);
-        }
+        document.addEventListener('DOMContentLoaded', function () {
+            if (urlFixModalElem) {
+                urlFixModal = new bootstrap.Dialog(urlFixModalElem);
+            }
+        });
 
         if (checkUrlBtn) {
             checkUrlBtn.addEventListener('click', checkUrlErrors);
@@ -754,7 +737,7 @@
             navData.version.web_vol = webVol;
             navData.version.web_data = webData;
 
-            versionModal.hide();
+            bootstrap.Dialog.getOrCreateInstance(document.getElementById('versionModal')).hide();
             updateVersionDisplay();
             common.showAlert('版本信息已更新', 'success');
         }
@@ -938,7 +921,7 @@
             navTabContent.innerHTML = '';
 
             if (!navData[currentPage] || !navData[currentPage].tabs || navData[currentPage].tabs.length === 0) {
-                navTabContent.innerHTML = '<div class="empty-state"><i class="fas fa-folder-open"></i><p>' + getPageDisplayName(currentPage) + '中没有导航数据</p><button class="btn btn-primary mt-2" id="addFirstTab"><i class="fas fa-plus me-1"></i>添加第一个选项卡</button></div>';
+                navTabContent.innerHTML = '<div class="empty-state"><i class="fas fa-folder-open"></i><p>' + getPageDisplayName(currentPage) + '中没有导航数据</p><button class="btn btn-solid theme-primary mt-3" id="addFirstTab"><i class="fas fa-plus me-1"></i>添加第一个选项卡</button></div>';
                 document.getElementById('addFirstTab').addEventListener('click', showAddTabModal);
                 return;
             }
@@ -1048,7 +1031,7 @@
                 tabContent.className = 'tab-pane fade ' + (index === 0 ? 'show active' : '');
                 tabContent.id = 'tab-' + index;
                 tabContent.setAttribute('role', 'tabpanel');
-                tabContent.innerHTML = '<div class="d-flex justify-content-between align-items-center mb-3"><h5>' + escapeHtml(tab.name) + ' 选项卡中的网站</h5><button class="btn btn-sm btn-primary add-site-btn" data-tab-index="' + index + '"><i class="fas fa-plus me-1"></i>添加网站</button></div><div class="sites-container" id="sites-container-' + index + '">' + renderSites(tab.items, index) + '</div>';
+                tabContent.innerHTML = '<div class="d-flex justify-content-between align-items-center mb-5"><h5>' + escapeHtml(tab.name) + ' 选项卡中的网站</h5><button class="btn btn-sm btn-solid theme-primary add-site-btn" data-tab-index="' + index + '"><i class="fas fa-plus me-1"></i>添加网站</button></div><div class="sites-container" id="sites-container-' + index + '">' + renderSites(tab.items, index) + '</div>';
                 navTabContent.appendChild(tabContent);
             });
 
@@ -1061,7 +1044,7 @@
                     
                     // 重置为添加模式
                     document.getElementById('isEditMode').value = 'false';
-                    addSiteModalElement.querySelector('.modal-title').textContent = '添加新网站';
+                    addSiteModalElement.querySelector('.dialog-title').textContent = '添加新网站';
                     document.getElementById('confirmAddSite').textContent = '添加';
                     
                     addSiteModal.show();
@@ -1706,7 +1689,7 @@
             document.getElementById('siteUrl').value = site.url;
             
             // 更新UI
-            addSiteModalElement.querySelector('.modal-title').textContent = '编辑网站信息';
+            addSiteModalElement.querySelector('.dialog-title').textContent = '编辑网站信息';
             document.getElementById('confirmAddSite').textContent = '保存修改';
             
             // 显示图标
@@ -1805,7 +1788,7 @@
             
             // 重置为添加模式
             document.getElementById('isEditMode').value = 'false';
-            addSiteModalElement.querySelector('.modal-title').textContent = '添加特殊栏目网站';
+            addSiteModalElement.querySelector('.dialog-title').textContent = '添加特殊栏目网站';
             document.getElementById('confirmAddSite').textContent = '添加';
             
             addSiteModal.show();
@@ -1824,7 +1807,7 @@
             document.getElementById('siteUrl').value = site.url;
             
             // 更新UI
-            addSiteModalElement.querySelector('.modal-title').textContent = '编辑特殊栏目网站';
+            addSiteModalElement.querySelector('.dialog-title').textContent = '编辑特殊栏目网站';
             document.getElementById('confirmAddSite').textContent = '保存修改';
             
             // 显示图标
@@ -2076,7 +2059,7 @@
             // 如果数据已修改，添加新标识
             if (dataHasChanged) {
                 const badge = document.createElement('span');
-                badge.className = 'badge bg-danger position-absolute top-2 right-2 data-change-badge';
+                badge.className = 'badge theme-danger position-absolute top-2 right-2 data-change-badge';
                 badge.textContent = 'NEW';
                 badge.style.zIndex = '10';
                 saveCard.style.position = 'relative';
@@ -2794,19 +2777,19 @@
             urlErrorsDisplay.classList.remove('d-none');
 
             if (urlErrorsToFix.length === 0) {
-                urlErrorsContent.innerHTML = '<div class="text-center text-success py-2">未发现URL错误</div>';
+                urlErrorsContent.innerHTML = '<div class="text-center text-success py-3">未发现URL错误</div>';
                 return;
             }
 
             // 添加错误统计和操作按钮
             urlErrorsContent.innerHTML = `
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <div class="text-danger font-medium">发现 ${urlErrorsToFix.length} 个URL错误</div>
-                    <div class="d-flex gap-2">
-                        <button class="btn btn-sm btn-outline-secondary" id="selectAllUrlErrors">
+                <div class="d-flex justify-content-between align-items-center mb-5">
+                    <div class="fg-danger font-medium">发现 ${urlErrorsToFix.length} 个URL错误</div>
+                    <div class="d-flex gap-3">
+                        <button class="btn btn-sm btn-outline theme-secondary" id="selectAllUrlErrors">
                             <i class="fas fa-check-double me-1"></i>全选
                         </button>
-                        <button class="btn btn-sm btn-primary" id="fixSelectedUrls">
+                        <button class="btn btn-sm btn-solid theme-primary" id="fixSelectedUrls">
                             <i class="fas fa-wrench me-1"></i>修复选中
                         </button>
                     </div>
@@ -2816,15 +2799,15 @@
             // 添加每个错误项
             urlErrorsToFix.forEach((error, index) => {
                 const errorItem = document.createElement('div');
-                errorItem.className = 'p-3 border rounded mb-2 bg-white';
+                errorItem.className = 'p-5 border rounded mb-3 bg-white';
                 errorItem.innerHTML = `
                     <div class="d-flex align-items-start">
-                        <input type="checkbox" class="form-check-input mt-1 me-2 url-error-checkbox" id="urlError${index}" checked>
+                        <input type="checkbox" class="check mt-1 me-3 url-error-checkbox" id="urlError${index}" checked>
                         <div class="flex-grow-1">
-                            <div class="text-danger font-medium mb-1">错误: ${error.errors.join(', ')}</div>
+                            <div class="fg-danger font-medium mb-1">错误: ${error.errors.join(', ')}</div>
                             <div class="text-sm">
-                                <span class="text-muted">原URL:</span> <code class="text-sm">${error.originalUrl}</code><br>
-                                <span class="text-muted">修复后:</span> <code class="text-sm text-success">${error.fixedUrl}</code>
+                                <span class="fg-secondary">原URL:</span> <code class="text-sm">${error.originalUrl}</code><br>
+                                <span class="fg-secondary">修复后:</span> <code class="text-sm text-success">${error.fixedUrl}</code>
                             </div>
                         </div>
                     </div>
@@ -2865,7 +2848,7 @@
                     fixedCount++;
 
                     // 移除已修复的错误项
-                    const errorItem = checkbox.closest('.p-3.border.rounded.mb-2.bg-white');
+                    const errorItem = checkbox.closest('.p-5.border.rounded.mb-3.bg-white');
                     if (errorItem) {
                         errorItem.remove();
                     }
@@ -2885,10 +2868,10 @@
                 // 如果没有错误了，更新显示
                 const urlErrorsContent = document.getElementById('urlErrorsContent');
                 if (urlErrorsToFix.length === 0 && urlErrorsContent) {
-                    urlErrorsContent.innerHTML = '<div class="text-center text-success py-2">未发现URL错误</div>';
+                    urlErrorsContent.innerHTML = '<div class="text-center text-success py-3">未发现URL错误</div>';
                 } else if (urlErrorsContent) {
                     // 更新错误计数显示
-                    const errorCountElement = urlErrorsContent.querySelector('.text-danger.font-medium');
+                    const errorCountElement = urlErrorsContent.querySelector('.fg-danger.font-medium');
                     if (errorCountElement) {
                         errorCountElement.textContent = `发现 ${urlErrorsToFix.length} 个URL错误`;
                     }
@@ -2905,13 +2888,13 @@
 
             urlErrorsToFix.forEach((error, index) => {
                 const errorCard = document.createElement('div');
-                errorCard.className = 'p-3 border rounded mb-2';
+                errorCard.className = 'p-5 border rounded mb-3';
                 errorCard.innerHTML = `
-                    <div class="d-flex align-items-center mb-2">
-                        <input type="checkbox" class="form-check-input me-2" id="fixUrl${index}" checked>
+                    <div class="d-flex align-items-center mb-3">
+                        <input type="checkbox" class="check me-3" id="fixUrl${index}" checked>
                         <div class="flex-grow-1">
-                            <div class="text-danger mb-1">错误: ${error.errors.join(', ')}</div>
-                            <div class="text-sm text-muted">原URL: <code>${error.originalUrl}</code></div>
+                            <div class="fg-danger mb-1">错误: ${error.errors.join(', ')}</div>
+                            <div class="text-sm fg-secondary">原URL: <code>${error.originalUrl}</code></div>
                             <div class="text-sm text-success">修复后: <code>${error.fixedUrl}</code></div>
                         </div>
                     </div>
@@ -3090,7 +3073,7 @@
             // 显示加载状态
             const pingItems = pingResults.querySelector('.ping-items');
             if (pingItems) {
-                pingItems.innerHTML = '<div class="text-center py-2"><i class="fas fa-spinner fa-spin"></i> 正在检测...</div>';
+                pingItems.innerHTML = '<div class="text-center py-3"><i class="fas fa-spinner fa-spin"></i> 正在检测...</div>';
             }
 
             pingResults.classList.remove('d-none');
@@ -3177,16 +3160,16 @@
                     } else if (result.ping < 300) {
                         pingClass = 'text-warning';
                     } else {
-                        pingClass = 'text-danger';
+                        pingClass = 'fg-danger';
                     }
                 } else {
                     pingDisplay = '超时';
-                    pingClass = 'text-danger';
+                    pingClass = 'fg-danger';
                 }
 
                 item.innerHTML = `
                     <div class="d-flex align-items-center">
-                        <i class="fas fa-search me-2"></i>
+                        <i class="fas fa-search me-3"></i>
                         <span>${result.name}</span>
                     </div>
                     <span class="${pingClass} font-medium">${pingDisplay}</span>

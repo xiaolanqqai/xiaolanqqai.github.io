@@ -52,8 +52,13 @@
     --header-gradient: linear-gradient(135deg, #1c1c1e 0%, #0a84ff 100%);
 }
 
+/* Bootstrap 6 light-dark() tokens follow the site theme */
+:root[data-theme="light"] { color-scheme: light }
+:root[data-theme="dark"] { color-scheme: dark }
+
 /* === Reset === */
-body,h1,h2,h3,h4,h5,h6,hr,p,blockquote,dl,dt,dd,ul,ol,li,pre,form,fieldset,legend,button,input,textarea,th,td { margin:0;padding:0 }
+/* 仅保留下与 Bootstrap 6 工具类无冲突的重置；元素默认边距由 Bootstrap reboot（@layer root/reboot）负责，
+   避免未分层的 margin/padding:0 覆盖 @layer utilities 中的间距工具类 */
 a { text-decoration:none }
 a:hover { text-decoration:none }
 ul,ol { list-style:none }
@@ -109,6 +114,10 @@ html, body {
     z-index: -90 !important;
     pointer-events: none;
 }
+
+/* === Bootstrap 6 Compatibility === */
+/* v6 .alert 默认 display:flex（图标 + 内容两栏），站内 alert 仍为行内文本/图标混排，保持块级排版 */
+.alert { display: block }
 
 /* === Utility Overrides (for CSS variable theming) === */
 .bg-primary { background-color: var(--bg-primary) !important }
@@ -370,9 +379,9 @@ html, body {
 .header-nav-container .btn,
 .header-nav-container .form-control { height: 38px; display: flex; align-items: center }
 
-/* === Modal === */
-.modal { backdrop-filter: blur(5px) }
-.modal-content { border-radius: 20px !important; border: none !important; box-shadow: var(--shadow-lg) !important }
+/* === Dialog (Bootstrap 6) === */
+.dialog { border-radius: 20px !important; border: none !important; box-shadow: var(--shadow-lg) !important }
+.dialog::backdrop { backdrop-filter: blur(5px) }
 
 /* === Search === */
 #search-engine-container {
@@ -483,8 +492,7 @@ html, body {
     font-weight: 600;
 }
 
-.tool-form .form-control,
-.tool-form .form-select {
+.tool-form .form-control {
     border-radius: 14px;
     min-height: 46px;
 }

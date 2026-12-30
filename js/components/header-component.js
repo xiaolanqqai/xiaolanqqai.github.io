@@ -70,7 +70,7 @@ ${isManagerPage ? '<meta name="robots" content="noindex, nofollow">' : ''}
 <link rel="stylesheet" href="${basePath}css/manager-styles.css">
 <link rel="stylesheet" href="${basePath}css/dark-mode.css">
 <!-- Logic -->
-<script src="${basePath}js/bootstrap.bundle.min.js"></script>
+<script type="module" src="${basePath}js/bootstrap-global.js"></script>
 <script src="${basePath}js/dark-mode.js" defer></script>
 <script src="${basePath}js/click-tracker.js" defer></script>${claritySnippet}`;
 

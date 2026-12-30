@@ -13,64 +13,64 @@
 <body class="manager-body">
     <div class="container container-main">
         <!-- 数据状态提示 -->
-        <div class="data-status no-data p-3 mb-4" id="dataStatus">
-            <i class="fas fa-info-circle me-2"></i>
+        <div class="data-status no-data p-5 mb-7" id="dataStatus">
+            <i class="fas fa-info-circle me-3"></i>
             <span>正在加载 App 项目数据...</span>
         </div>
 
         <!-- 拖拽自动归类上传区 -->
-        <div class="card manager-card mb-4">
+        <div class="card manager-card mb-7">
             <div class="card-body">
                 <div class="upload-area" id="dropZone">
                     <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
                     <h6 class="mb-1">拖拽文件到这里，自动归类并暂存</h6>
-                    <p class="text-muted small mb-3">
+                    <p class="fg-secondary small mb-5">
                         按 <code>{项目名}-v{版本}.{扩展名}</code> 命名，会自动归入同名项目；<b>没有对应项目则自动新建</b>。<br>
                         暂存后点「同步到 GitHub」统一发布；已有下载主文件保持不变，新项目按版本号最大者选定。
                     </p>
-                    <label for="dropInput" class="btn btn-sm btn-success mb-0">
+                    <label for="dropInput" class="btn btn-sm btn-solid theme-success mb-0">
                         <i class="fas fa-folder-open me-1"></i>选择文件
                     </label>
                     <input type="file" id="dropInput" class="d-none" multiple>
                 </div>
-                <div id="dropResult" class="mt-3 d-none"></div>
+                <div id="dropResult" class="mt-5 d-none"></div>
             </div>
         </div>
 
         <!-- 功能卡片区域 -->
-        <div class="row mb-4 g-3">
-            <div class="col-lg-4 col-md-6 col-sm-12">
+        <div class="row mb-7 g-5">
+            <div class="lg:col-4 md:col-6 sm:col-12">
                 <div class="card feature-card h-100">
                     <div class="card-body text-center d-flex flex-column">
-                        <div class="feature-icon text-primary mb-3"><i class="fas fa-plus-circle"></i></div>
+                        <div class="feature-icon text-primary mb-5"><i class="fas fa-plus-circle"></i></div>
                         <h5>新建项目</h5>
                         <p class="flex-grow-1 xsmall">填写项目名（即文件夹名）与简介，在 AppUpdater 下创建更新项目</p>
-                        <button class="btn manager-btn-primary mt-2" data-bs-toggle="modal"
+                        <button class="btn manager-btn-primary mt-3" data-bs-toggle="dialog"
                             data-bs-target="#addProjectModal">
                             <i class="fas fa-plus me-1"></i>新建项目
                         </button>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-4 col-md-6 col-sm-12">
+            <div class="lg:col-4 md:col-6 sm:col-12">
                 <div class="card feature-card h-100">
                     <div class="card-body text-center d-flex flex-column">
-                        <div class="feature-icon text-success mb-3"><i class="fas fa-sync-alt"></i></div>
+                        <div class="feature-icon text-success mb-5"><i class="fas fa-sync-alt"></i></div>
                         <h5>目录识别更新</h5>
                         <p class="flex-grow-1 xsmall">扫描 AppUpdater 下直接上传的文件夹与文件，自动建项目、补 info.json 并识别新版本主文件</p>
-                        <button id="scanDirBtn" class="btn btn-success mt-2">
+                        <button id="scanDirBtn" class="btn btn-solid theme-success mt-3">
                             <i class="fas fa-sync-alt me-1"></i>目录识别更新
                         </button>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-4 col-md-6 col-sm-12">
+            <div class="lg:col-4 md:col-6 sm:col-12">
                 <div class="card feature-card h-100 border-primary shadow-sm">
                     <div class="card-body text-center d-flex flex-column">
-                        <div class="feature-icon text-info mb-3"><i class="fab fa-github"></i></div>
+                        <div class="feature-icon text-info mb-5"><i class="fab fa-github"></i></div>
                         <h5>同步到 GitHub</h5>
                         <p class="flex-grow-1 xsmall">将新建项目、上传文件与删除操作一次性提交到 AppUpdater 目录</p>
-                        <button id="syncToGithubBtn" class="btn btn-primary mt-2">
+                        <button id="syncToGithubBtn" class="btn btn-solid theme-primary mt-3">
                             <i class="fas fa-cloud-upload-alt me-1"></i>同步到 GitHub
                         </button>
                     </div>
@@ -79,40 +79,40 @@
         </div>
 
         <!-- 项目列表区域 -->
-        <div class="card manager-card mb-4">
-            <div class="card-header manager-card-header d-flex justify-content-between align-items-center py-3">
-                <span><i class="fas fa-list me-2"></i>项目列表</span>
-                <span class="badge bg-light text-dark">共 <span id="projectCount">0</span> 个</span>
+        <div class="card manager-card mb-7">
+            <div class="card-header manager-card-header flex-row d-flex justify-content-between align-items-center py-5">
+                <span><i class="fas fa-list me-3"></i>项目列表</span>
+                <span class="badge theme-secondary">共 <span id="projectCount">0</span> 个</span>
             </div>
             <div class="card-body">
-                <div class="alert alert-info py-2 mb-3 small">
+                <div class="alert theme-info py-3 mb-5 small">
                     <i class="fas fa-info-circle me-1"></i>
                     所有改动先暂存，点击“同步到 GitHub”后一次原子提交发布。已有项目的 <code>info.json</code> 会被合并保留自定义字段，下载主文件不会因上传其它文件而改变。单文件上限：本页 40MB（GitHub 硬上限 100MB，超出请改用 GitHub Releases）。
                 </div>
                 <div id="projectsContainer">
-                    <div class="text-center p-5 text-muted">
-                        <i class="fas fa-mobile-alt fa-3x mb-3"></i>
+                    <div class="text-center p-12 fg-secondary">
+                        <i class="fas fa-mobile-alt fa-3x mb-5"></i>
                         <p>暂无项目记录，请点击“新建项目”添加</p>
                     </div>
                 </div>
             </div>
         </div>
         <!-- AI 上传接口 -->
-        <div class="card manager-card mb-4">
-            <div class="card-header manager-card-header d-flex justify-content-between align-items-center py-3">
-                <span><i class="fas fa-robot me-2"></i>AI 上传接口</span>
-                <button class="btn btn-sm btn-primary" id="copyAiPromptBtn">
+        <div class="card manager-card mb-7">
+            <div class="card-header manager-card-header flex-row d-flex justify-content-between align-items-center py-5">
+                <span><i class="fas fa-robot me-3"></i>AI 上传接口</span>
+                <button class="btn btn-sm btn-solid theme-primary" id="copyAiPromptBtn">
                     <i class="fas fa-copy me-1"></i>复制提示词给 AI
                 </button>
             </div>
             <div class="card-body">
-                <div class="alert alert-info py-2 mb-3 small">
+                <div class="alert theme-info py-3 mb-5 small">
                     <i class="fas fa-info-circle me-1"></i>
                     接口挂在 <code>window.AppUpdaterAPI</code>，供本地 AI 在<b>本页已打开的标签页</b>内直接发布产物（支持内容直传、批量原子提交与发布后校验）；密钥只存在于本机 localStorage，因此不能用无头或远端浏览器代替。点右上角复制提示词发给 AI 即可（自带「先查已有项目」判断规则与注意事项），也可直接让 AI 读取
                     <a href="/AI.md" id="aiMdLink" target="_blank" rel="noopener noreferrer"><code id="aiMdUrl">/AI.md</code></a>。
                 </div>
                 <pre class="ai-guide-pre"><code id="aiGuideCode"></code></pre>
-                <button class="btn btn-sm btn-outline-secondary" id="copyAiGuideBtn">
+                <button class="btn btn-sm btn-outline theme-secondary" id="copyAiGuideBtn">
                     <i class="fas fa-copy me-1"></i>复制接口说明
                 </button>
             </div>
@@ -120,35 +120,31 @@
     </div>
 
     <!-- 新建项目模态框 -->
-    <div class="modal fade" id="addProjectModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title"><i class="fas fa-plus-circle me-2"></i>新建 App 更新项目</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <form id="addProjectForm">
-                        <div class="mb-3">
-                            <label for="projectName" class="form-label">项目名称 <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" id="projectName" placeholder="例如: MyApp" required>
-                            <div class="form-text">即文件夹名，仅允许字母、数字、下划线、短横线、点与中文，创建后不可更改</div>
-                        </div>
-                        <div class="mb-3">
-                            <label for="projectDesc" class="form-label">项目简介 <span class="text-danger">*</span></label>
-                            <textarea class="form-control" id="projectDesc" rows="3" placeholder="简要描述该 App 的用途" required></textarea>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
-                    <button type="button" class="btn manager-btn-primary" id="confirmAddProject">
-                        <i class="fas fa-save me-1"></i>保存
-                    </button>
-                </div>
-            </div>
+    <dialog class="dialog" id="addProjectModal">
+<div class="dialog-header">
+            <h5 class="dialog-title"><i class="fas fa-plus-circle me-3"></i>新建 App 更新项目</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
         </div>
-    </div>
+        <div class="dialog-body">
+            <form id="addProjectForm">
+                <div class="mb-5">
+                    <label for="projectName" class="form-label">项目名称 <span class="fg-danger">*</span></label>
+                    <input type="text" class="form-control" id="projectName" placeholder="例如: MyApp" required>
+                    <div class="form-text">即文件夹名，仅允许字母、数字、下划线、短横线、点与中文，创建后不可更改</div>
+                </div>
+                <div class="mb-5">
+                    <label for="projectDesc" class="form-label">项目简介 <span class="fg-danger">*</span></label>
+                    <textarea class="form-control" id="projectDesc" rows="3" placeholder="简要描述该 App 的用途" required></textarea>
+                </div>
+            </form>
+        </div>
+        <div class="dialog-footer">
+            <button type="button" class="btn btn-solid theme-secondary" data-bs-dismiss="dialog">取消</button>
+            <button type="button" class="btn manager-btn-primary" id="confirmAddProject">
+                <i class="fas fa-save me-1"></i>保存
+            </button>
+        </div>
+    </dialog>
 
     <!-- 复用同一个隐藏上传控件，按当前项目分流 -->
     <input type="file" id="uploadInput" class="d-none" multiple>
@@ -202,7 +198,7 @@
             dropInput = document.getElementById('dropInput');
             dropResult = document.getElementById('dropResult');
             const modalEl = document.getElementById('addProjectModal');
-            if (modalEl) addProjectModal = new bootstrap.Modal(modalEl);
+            if (modalEl) addProjectModal = new bootstrap.Dialog(modalEl);
         }
 
         function setupEventListeners() {
@@ -247,7 +243,7 @@
             // 防止拖到区域外时浏览器直接打开被拖入的文件
             window.addEventListener('dragover', e => e.preventDefault());
             window.addEventListener('drop', e => e.preventDefault());
-            document.getElementById('addProjectModal').addEventListener('hidden.bs.modal', resetAddForm);
+            document.getElementById('addProjectModal').addEventListener('hidden.bs.dialog', resetAddForm);
 
             // 项目卡片内的按钮统一走事件委托，避免每次渲染后重新绑定
             projectsContainer.addEventListener('click', function (e) {
@@ -381,8 +377,8 @@
         async function loadProjects() {
             if (!window.githubHelper || !window.githubHelper.isConfigured()) {
                 projects = [];
-                dataStatus.className = 'data-status no-data p-3 mb-4';
-                dataStatus.innerHTML = '<i class="fas fa-exclamation-triangle me-2"></i><span>GitHub Token 未配置或无效，请打开顶部“操作日志”面板注入 Token 后刷新</span>';
+                dataStatus.className = 'data-status no-data p-5 mb-7';
+                dataStatus.innerHTML = '<i class="fas fa-exclamation-triangle me-3"></i><span>GitHub Token 未配置或无效，请打开顶部“操作日志”面板注入 Token 后刷新</span>';
                 renderProjects();
                 refreshAiGuide();
                 common.log('加载失败：GitHub Token 未配置', 'error', '请在“操作日志”面板的 GitHub Token 注入区保存 Token');
@@ -474,11 +470,11 @@
         function updateDataStatus() {
             const view = buildView();
             const pending = pendingCount();
-            dataStatus.className = `data-status ${view.length ? 'has-data' : 'no-data'} p-3 mb-4`;
+            dataStatus.className = `data-status ${view.length ? 'has-data' : 'no-data'} p-5 mb-7`;
             if (view.length) {
-                dataStatus.innerHTML = `<i class="fas fa-check-circle me-2"></i><span>已加载 ${view.length} 个项目${pending ? `，有 ${pending} 项待同步更改` : ''}</span>`;
+                dataStatus.innerHTML = `<i class="fas fa-check-circle me-3"></i><span>已加载 ${view.length} 个项目${pending ? `，有 ${pending} 项待同步更改` : ''}</span>`;
             } else {
-                dataStatus.innerHTML = '<i class="fas fa-info-circle me-2"></i><span>当前没有项目，请点击“新建项目”添加</span>';
+                dataStatus.innerHTML = '<i class="fas fa-info-circle me-3"></i><span>当前没有项目，请点击“新建项目”添加</span>';
             }
         }
 
@@ -497,8 +493,8 @@
 
             if (!view.length) {
                 projectsContainer.innerHTML = `
-                    <div class="text-center p-5 text-muted">
-                        <i class="fas fa-mobile-alt fa-3x mb-3"></i>
+                    <div class="text-center p-12 fg-secondary">
+                        <i class="fas fa-mobile-alt fa-3x mb-5"></i>
                         <p>暂无项目记录，请点击“新建项目”添加</p>
                     </div>`;
                 return;
@@ -508,39 +504,39 @@
                 const fileRows = p.files.length ? p.files.map(f => `
                     <div class="list-group-item d-flex justify-content-between align-items-center px-0">
                         <span class="text-truncate">
-                            <i class="fas fa-file-archive me-2 text-secondary"></i>${escapeHtml(f.name)}
-                            <small class="text-muted ms-2">${formatSize(f.size)}</small>
-                            ${f.pending ? '<span class="badge bg-warning text-dark ms-2">待上传</span>' : ''}
-                            ${p.mainFile === f.name ? '<span class="badge bg-primary ms-2">下载主文件</span>' : ''}
+                            <i class="fas fa-file-archive me-3 text-secondary"></i>${escapeHtml(f.name)}
+                            <small class="fg-secondary ms-3">${formatSize(f.size)}</small>
+                            ${f.pending ? '<span class="badge theme-warning ms-3">待上传</span>' : ''}
+                            ${p.mainFile === f.name ? '<span class="badge theme-primary ms-3">下载主文件</span>' : ''}
                         </span>
-                        <button class="btn btn-sm btn-outline-danger delete-file" data-project="${escapeHtml(p.name)}"
+                        <button class="btn btn-sm btn-outline theme-danger delete-file" data-project="${escapeHtml(p.name)}"
                             data-file="${escapeHtml(f.name)}" title="删除该文件">
                             <i class="fas fa-times"></i>
                         </button>
                     </div>`).join('')
-                    : '<div class="text-muted small py-2">暂无文件，点击下方“上传文件”添加</div>';
+                    : '<div class="fg-secondary small py-3">暂无文件，点击下方“上传文件”添加</div>';
 
                 return `
-                    <div class="card manager-card mb-3 shadow-sm">
-                        <div class="card-header manager-card-header d-flex justify-content-between align-items-center">
+                    <div class="card manager-card mb-5 shadow-sm">
+                        <div class="card-header manager-card-header flex-row d-flex justify-content-between align-items-center">
                             <span class="d-flex align-items-center flex-wrap">
-                                <i class="fas fa-mobile-alt me-2 text-primary"></i>
+                                <i class="fas fa-mobile-alt me-3 text-primary"></i>
                                 <strong>${escapeHtml(p.name)}</strong>
-                                ${p.isNew ? '<span class="badge bg-warning text-dark ms-2">待新建</span>' : ''}
-                                <button class="btn btn-sm btn-outline-secondary ms-2 copy-link" data-project="${escapeHtml(p.name)}"
+                                ${p.isNew ? '<span class="badge theme-warning ms-3">待新建</span>' : ''}
+                                <button class="btn btn-sm btn-outline theme-secondary ms-3 copy-link" data-project="${escapeHtml(p.name)}"
                                     title="复制该项目下载链接">
                                     <i class="fas fa-copy"></i>
                                 </button>
                             </span>
-                            <button class="btn btn-sm btn-outline-danger delete-project" data-project="${escapeHtml(p.name)}"
+                            <button class="btn btn-sm btn-outline theme-danger delete-project" data-project="${escapeHtml(p.name)}"
                                 title="删除整个项目（含文件夹内全部文件）">
                                 <i class="fas fa-times"></i>
                             </button>
                         </div>
                         <div class="card-body">
-                            <p class="text-muted small mb-3">${escapeHtml(p.description || '（无简介）')}</p>
+                            <p class="fg-secondary small mb-5">${escapeHtml(p.description || '（无简介）')}</p>
                             <div class="list-group list-group-flush">${fileRows}</div>
-                            <button class="btn btn-sm manager-btn-primary mt-3 upload-file" data-project="${escapeHtml(p.name)}">
+                            <button class="btn btn-sm manager-btn-primary mt-5 upload-file" data-project="${escapeHtml(p.name)}">
                                 <i class="fas fa-plus me-1"></i>上传文件
                             </button>
                         </div>
@@ -984,18 +980,18 @@
             const rows = names.map(projectName => {
                 const list = grouped[projectName].map(fileName =>
                     pendingMainFile[projectName] === fileName
-                        ? `${escapeHtml(fileName)} <span class="badge bg-primary">主文件</span>`
+                        ? `${escapeHtml(fileName)} <span class="badge theme-primary">主文件</span>`
                         : escapeHtml(fileName)).join('、');
                 const isNew = createdProjects.includes(projectName);
-                return `<li><b>${escapeHtml(projectName)}</b>${isNew ? ' <span class="badge bg-warning text-dark">自动新建</span>' : ''} ← ${list}</li>`;
+                return `<li><b>${escapeHtml(projectName)}</b>${isNew ? ' <span class="badge theme-warning">自动新建</span>' : ''} ← ${list}</li>`;
             }).join('');
 
-            dropResult.className = 'mt-3';
+            dropResult.className = 'mt-5';
             dropResult.innerHTML = `
-                <div class="alert alert-success py-2 mb-0 small">
+                <div class="alert theme-success py-3 mb-0 small">
                     <div><i class="fas fa-check-circle me-1"></i>已暂存 ${total} 个文件，点「同步到 GitHub」发布${createdProjects.length ? `；自动新建项目 ${createdProjects.length} 个（简介为空，可点项目卡片补充）` : ''}</div>
-                    ${names.length ? `<ul class="mb-0 mt-1 ps-3">${rows}</ul>` : ''}
-                    ${rejected.length ? `<div class="mt-1 text-danger"><i class="fas fa-exclamation-triangle me-1"></i>跳过 ${rejected.length} 个：${rejected.map(escapeHtml).join('、')}</div>` : ''}
+                    ${names.length ? `<ul class="mb-0 mt-1 ps-5">${rows}</ul>` : ''}
+                    ${rejected.length ? `<div class="mt-1 fg-danger"><i class="fas fa-exclamation-triangle me-1"></i>跳过 ${rejected.length} 个：${rejected.map(escapeHtml).join('、')}</div>` : ''}
                 </div>`;
         }
 

@@ -13,33 +13,33 @@
 <body class="manager-body">
     <div class="container container-main">
         <!-- 数据状态提示 -->
-        <div class="data-status no-data p-3 mb-4" id="dataStatus">
-            <i class="fas fa-info-circle me-2"></i>
+        <div class="data-status no-data p-5 mb-7" id="dataStatus">
+            <i class="fas fa-info-circle me-3"></i>
             <span>正在加载工具项目数据...</span>
         </div>
 
         <!-- 功能卡片区域 -->
-        <div class="row mb-4 g-3">
-            <div class="col-lg-6 col-md-6 col-sm-12">
+        <div class="row mb-7 g-5">
+            <div class="lg:col-6 md:col-6 sm:col-12">
                 <div class="card feature-card h-100">
                     <div class="card-body text-center d-flex flex-column">
-                        <div class="feature-icon text-primary mb-3"><i class="fas fa-plus-circle"></i></div>
+                        <div class="feature-icon text-primary mb-5"><i class="fas fa-plus-circle"></i></div>
                         <h5>新增项目</h5>
                         <p class="flex-grow-1 xsmall">上传单页工具文件并填写信息，添加到工具跳转页面</p>
-                        <button class="btn manager-btn-primary mt-2" data-bs-toggle="modal"
+                        <button class="btn manager-btn-primary mt-3" data-bs-toggle="dialog"
                             data-bs-target="#addProjectModal">
                             <i class="fas fa-plus me-1"></i>新增项目
                         </button>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-6 col-md-6 col-sm-12">
+            <div class="lg:col-6 md:col-6 sm:col-12">
                 <div class="card feature-card h-100 border-primary shadow-sm">
                     <div class="card-body text-center d-flex flex-column">
-                        <div class="feature-icon text-info mb-3"><i class="fab fa-github"></i></div>
+                        <div class="feature-icon text-info mb-5"><i class="fab fa-github"></i></div>
                         <h5>同步到 GitHub</h5>
                         <p class="flex-grow-1 xsmall">将单页文件上传到 Tool 文件夹，并更新 tool.html 跳转列表</p>
-                        <button id="syncToGithubBtn" class="btn btn-primary mt-2">
+                        <button id="syncToGithubBtn" class="btn btn-solid theme-primary mt-3">
                             <i class="fas fa-cloud-upload-alt me-1"></i>同步到 GitHub
                         </button>
                     </div>
@@ -48,19 +48,19 @@
         </div>
 
         <!-- 项目列表区域 -->
-        <div class="card manager-card mb-4">
-            <div class="card-header manager-card-header d-flex justify-content-between align-items-center py-3">
-                <span><i class="fas fa-list me-2"></i>已有项目</span>
-                <span class="badge bg-light text-dark">共 <span id="projectCount">0</span> 个</span>
+        <div class="card manager-card mb-7">
+            <div class="card-header manager-card-header flex-row d-flex justify-content-between align-items-center py-5">
+                <span><i class="fas fa-list me-3"></i>已有项目</span>
+                <span class="badge theme-secondary">共 <span id="projectCount">0</span> 个</span>
             </div>
             <div class="card-body">
-                <div class="alert alert-info py-2 mb-3 small">
+                <div class="alert theme-info py-3 mb-5 small">
                     <i class="fas fa-info-circle me-1"></i>
                     添加或删除项目后，请点击“同步到 GitHub”按钮将更改发布到线上。同步会将单页文件上传到 <code>Tool/</code> 文件夹并更新 <code>data/tool-projects.json</code>，<code>tool.html</code> 会自动读取该列表生成跳转。
                 </div>
                 <div id="projectsContainer">
-                    <div class="text-center p-5 text-muted">
-                        <i class="fas fa-tools fa-3x mb-3"></i>
+                    <div class="text-center p-12 fg-secondary">
+                        <i class="fas fa-tools fa-3x mb-5"></i>
                         <p>暂无项目记录，请点击“新增项目”添加</p>
                     </div>
                 </div>
@@ -69,66 +69,62 @@
     </div>
 
     <!-- 新增项目模态框 -->
-    <div class="modal fade" id="addProjectModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title"><i class="fas fa-plus-circle me-2"></i>新增工具项目</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <form id="addProjectForm">
-                        <div class="mb-3">
-                            <label for="projectName" class="form-label">项目名称 <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" id="projectName" placeholder="例如: Network Tool" required>
-                            <div class="form-text">显示在 tool.html 跳转页面上的名称</div>
-                        </div>
-                        <div class="mb-3">
-                            <label for="projectDesc" class="form-label">项目简介 <span class="text-danger">*</span></label>
-                            <textarea class="form-control" id="projectDesc" rows="3" placeholder="简要描述该工具的功能" required></textarea>
-                        </div>
-                        <div class="mb-3">
-                            <label for="projectIcon" class="form-label">项目图标</label>
-                            <select class="form-select" id="projectIcon">
-                                <option value="fa-tools">工具</option>
-                                <option value="fa-network-wired">网络</option>
-                                <option value="fa-wrench">扳手</option>
-                                <option value="fa-calculator">计算器</option>
-                                <option value="fa-key">钥匙</option>
-                                <option value="fa-search">搜索</option>
-                                <option value="fa-shield-alt">盾牌</option>
-                                <option value="fa-code">代码</option>
-                            </select>
-                        </div>
-                        <div class="mb-3">
-                            <label for="projectFile" class="form-label">上传单页文件 <span class="text-danger">*</span></label>
-                            <div class="upload-area p-3" id="dropArea">
-                                <div class="upload-icon mb-2"><i class="fas fa-cloud-upload-alt"></i></div>
-                                <h6>拖放 HTML 文件到这里，或点击选择</h6>
-                                <p class="text-muted small mb-2">支持 .html 单页文件</p>
-                                <label for="projectFile" class="btn btn-sm manager-btn-primary">
-                                    <i class="fas fa-folder-open me-1"></i>选择文件
-                                </label>
-                                <input type="file" id="projectFile" accept=".html,.htm" class="d-none">
-                            </div>
-                            <div id="fileInfo" class="mt-2 d-none">
-                                <div class="alert alert-success py-2 mb-0">
-                                    <i class="fas fa-check-circle me-2"></i>
-                                    <span id="fileName"></span>
-                                </div>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
-                    <button type="button" class="btn manager-btn-primary" id="confirmAddProject">
-                        <i class="fas fa-save me-1"></i>保存
-                    </button>
-                </div>
-            </div>
+    <dialog class="dialog dialog-lg" id="addProjectModal">
+<div class="dialog-header">
+            <h5 class="dialog-title"><i class="fas fa-plus-circle me-3"></i>新增工具项目</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
         </div>
-    </div>
+        <div class="dialog-body">
+            <form id="addProjectForm">
+                <div class="mb-5">
+                    <label for="projectName" class="form-label">项目名称 <span class="fg-danger">*</span></label>
+                    <input type="text" class="form-control" id="projectName" placeholder="例如: Network Tool" required>
+                    <div class="form-text">显示在 tool.html 跳转页面上的名称</div>
+                </div>
+                <div class="mb-5">
+                    <label for="projectDesc" class="form-label">项目简介 <span class="fg-danger">*</span></label>
+                    <textarea class="form-control" id="projectDesc" rows="3" placeholder="简要描述该工具的功能" required></textarea>
+                </div>
+                <div class="mb-5">
+                    <label for="projectIcon" class="form-label">项目图标</label>
+                    <select class="form-control" id="projectIcon">
+                        <option value="fa-tools">工具</option>
+                        <option value="fa-network-wired">网络</option>
+                        <option value="fa-wrench">扳手</option>
+                        <option value="fa-calculator">计算器</option>
+                        <option value="fa-key">钥匙</option>
+                        <option value="fa-search">搜索</option>
+                        <option value="fa-shield-alt">盾牌</option>
+                        <option value="fa-code">代码</option>
+                    </select>
+                </div>
+                <div class="mb-5">
+                    <label for="projectFile" class="form-label">上传单页文件 <span class="fg-danger">*</span></label>
+                    <div class="upload-area p-5" id="dropArea">
+                        <div class="upload-icon mb-3"><i class="fas fa-cloud-upload-alt"></i></div>
+                        <h6>拖放 HTML 文件到这里，或点击选择</h6>
+                        <p class="fg-secondary small mb-3">支持 .html 单页文件</p>
+                        <label for="projectFile" class="btn btn-sm manager-btn-primary">
+                            <i class="fas fa-folder-open me-1"></i>选择文件
+                        </label>
+                        <input type="file" id="projectFile" accept=".html,.htm" class="d-none">
+                    </div>
+                    <div id="fileInfo" class="mt-3 d-none">
+                        <div class="alert theme-success py-3 mb-0">
+                            <i class="fas fa-check-circle me-3"></i>
+                            <span id="fileName"></span>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="dialog-footer">
+            <button type="button" class="btn btn-solid theme-secondary" data-bs-dismiss="dialog">取消</button>
+            <button type="button" class="btn manager-btn-primary" id="confirmAddProject">
+                <i class="fas fa-save me-1"></i>保存
+            </button>
+        </div>
+    </dialog>
 
     <script>
         const common = window.managerCommon || (typeof ManagerCommon !== 'undefined' ? new ManagerCommon() : null);
@@ -160,7 +156,7 @@
             projectCount = document.getElementById('projectCount');
             dataStatus = document.getElementById('dataStatus');
             const modalEl = document.getElementById('addProjectModal');
-            if (modalEl) addProjectModal = new bootstrap.Modal(modalEl);
+            if (modalEl) addProjectModal = new bootstrap.Dialog(modalEl);
         }
 
         function setupEventListeners() {
@@ -196,8 +192,8 @@
             });
 
             // 模态框打开时重置表单
-            document.getElementById('addProjectModal').addEventListener('show.bs.modal', resetAddForm);
-            document.getElementById('addProjectModal').addEventListener('hidden.bs.modal', resetAddForm);
+            document.getElementById('addProjectModal').addEventListener('show.bs.dialog', resetAddForm);
+            document.getElementById('addProjectModal').addEventListener('hidden.bs.dialog', resetAddForm);
         }
 
         // 从本地 JSON 加载项目列表
@@ -228,13 +224,13 @@
             const hasData = projects.length > 0;
             const pendingCount = Object.keys(pendingFiles).length + removedFiles.length;
             if (hasData) {
-                dataStatus.className = 'data-status has-data p-3 mb-4';
+                dataStatus.className = 'data-status has-data p-5 mb-7';
                 let msg = `已加载 ${projects.length} 个项目`;
                 if (pendingCount > 0) msg += `，有 ${pendingCount} 项待同步更改`;
-                dataStatus.innerHTML = `<i class="fas fa-check-circle me-2"></i><span>${msg}</span>`;
+                dataStatus.innerHTML = `<i class="fas fa-check-circle me-3"></i><span>${msg}</span>`;
             } else {
-                dataStatus.className = 'data-status no-data p-3 mb-4';
-                dataStatus.innerHTML = `<i class="fas fa-info-circle me-2"></i><span>当前没有项目，请点击“新增项目”添加</span>`;
+                dataStatus.className = 'data-status no-data p-5 mb-7';
+                dataStatus.innerHTML = `<i class="fas fa-info-circle me-3"></i><span>当前没有项目，请点击“新增项目”添加</span>`;
             }
         }
 
@@ -344,8 +340,8 @@
 
             if (projects.length === 0) {
                 projectsContainer.innerHTML = `
-                    <div class="text-center p-5 text-muted">
-                        <i class="fas fa-tools fa-3x mb-3"></i>
+                    <div class="text-center p-12 fg-secondary">
+                        <i class="fas fa-tools fa-3x mb-5"></i>
                         <p>暂无项目记录，请点击“新增项目”添加</p>
                     </div>`;
                 return;
@@ -354,29 +350,29 @@
             projectsContainer.innerHTML = projects.map(project => {
                 const isPending = !!pendingFiles[project.file];
                 const statusBadge = isPending
-                    ? '<span class="badge bg-warning text-dark ms-2">待同步</span>'
-                    : '<span class="badge bg-success ms-2">已发布</span>';
+                    ? '<span class="badge theme-warning ms-3">待同步</span>'
+                    : '<span class="badge theme-success ms-3">已发布</span>';
                 const icon = project.icon || 'fa-tools';
                 return `
-                    <div class="list-group-item favorites-list-item p-3 mb-2">
+                    <div class="list-group-item favorites-list-item p-5 mb-3">
                         <div class="d-flex justify-content-between align-items-center">
                             <div class="flex-grow-1">
                                 <h6 class="mb-1">
-                                    <i class="fas ${escapeHtml(icon)} me-2 text-primary"></i>
+                                    <i class="fas ${escapeHtml(icon)} me-3 text-primary"></i>
                                     ${escapeHtml(project.name)}
                                     ${statusBadge}
                                 </h6>
-                                <p class="mb-1 text-muted small">${escapeHtml(project.description)}</p>
-                                <small class="text-muted">
+                                <p class="mb-1 fg-secondary small">${escapeHtml(project.description)}</p>
+                                <small class="fg-secondary">
                                     <i class="fas fa-file me-1"></i>${escapeHtml(project.file)}
-                                    <span class="ms-3"><i class="fas fa-calendar me-1"></i>${escapeHtml(project.addedAt || '-')}</span>
+                                    <span class="ms-5"><i class="fas fa-calendar me-1"></i>${escapeHtml(project.addedAt || '-')}</span>
                                 </small>
                             </div>
                             <div class="btn-group">
-                                <a href="../../index/Tool/${encodeURIComponent(project.file)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary" title="预览">
+                                <a href="../../index/Tool/${encodeURIComponent(project.file)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline theme-primary" title="预览">
                                     <i class="fas fa-external-link-alt"></i>
                                 </a>
-                                <button class="btn btn-sm btn-outline-danger delete-project" data-file="${escapeHtml(project.file)}" title="删除">
+                                <button class="btn btn-sm btn-outline theme-danger delete-project" data-file="${escapeHtml(project.file)}" title="删除">
                                     <i class="fas fa-trash-alt"></i>
                                 </button>
                             </div>

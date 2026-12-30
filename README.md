@@ -3,7 +3,7 @@
 > 个人导航站与工具集合：快速搜索 + 分类导航 + 六个可视化管理页面，纯静态站点，托管于 GitHub Pages。
 
 - 在线访问：<https://xiaolanqqai.cloud-ip.cc>
-- 当前版本：**BETA 4.6.9**（2026-11-13）· Bootstrap 5.3.2 · 网站数据 2026.10.15
+- 当前版本：**BETA 5.0**（2026-12-30）· Bootstrap 6.0.0-alpha.2 · 网站数据 2026.10.15
 - 完整更新记录：见 [`data/version-history.json`](data/version-history.json) 或站点「版本管理」页面
 
 ## 功能特性
@@ -15,6 +15,8 @@
 - **密码库**：`MM-generator` 生成与保管密码规则；`data/MM.json` 使用 PBKDF2-SHA256（10 万次）+ AES-256-CBC 加密，图案密码解锁
 - **局域网工具**：`Network Tool` 按网段与常见 Web 端口探测局域网内可访问页面
 - **App 更新目录**：`AppUpdater/` 下按项目存放安装包，每个项目提供固定下载直链，自动维护 `info.json` 与 `version.json`
+- **Bootstrap 6**：全站基于 Bootstrap 6.0.0-alpha.2（ES Module 引入），弹窗/侧栏使用原生 `<dialog>` 的 Dialog / Drawer 组件
+- **Bootstrap 6**：全站基于 Bootstrap 6.0.0-alpha.2（ES Module 引入），弹窗/侧栏使用原生 `<dialog>` 的 Dialog / Drawer 组件
 - **性能与安全**：本地化 Bootstrap / Font Awesome（字体子集化）、资源延迟加载、`escapeHtml` / `safeUrl` 全站防注入、`robots.txt` 屏蔽管理页
 
 ## 页面一览
@@ -133,6 +135,8 @@ Ahmia、Aleph、abuse.ch 不支持 URL 查询参数（或需一次性隐藏 toke
 
 | 版本 | 日期 | 摘要 |
 | --- | --- | --- |
+| BETA 5.0 | 2026-12-30 | 升级 Bootstrap 6.0.0-alpha.2：Modal→Dialog、Offcanvas→Drawer、按钮/提示条/徽章主题类与响应式语法全面迁移 |
+| BETA 5.0 | 2026-12-30 | 升级 Bootstrap 6.0.0-alpha.2：Modal→Dialog、Offcanvas→Drawer、按钮/提示条/徽章主题类与响应式语法全面迁移 |
 | BETA 4.6.9 | 2026-11-13 | 修复 `verify()` 对 gzip/br/deflate 压缩响应的误判，改为按解码后真实字节数比对 |
 | BETA 4.6.8 | 2026-11-13 | 发布链路自动维护 `version.json`，版本号从主文件名解析 |
 | BETA 4.6.7 | 2026-11-13 | 多文件改为 Git Data API 原子提交；`info.json` 浅合并；`AppUpdaterAPI` 升至 v2 |

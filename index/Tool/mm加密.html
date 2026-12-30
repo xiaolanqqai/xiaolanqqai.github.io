@@ -31,12 +31,12 @@
         .form-group {
             margin-bottom: 1.5rem;
         }
-        .btn-primary {
+        .btn-solid.theme-primary {
             background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
             border: none;
             transition: all 0.3s ease;
         }
-        .btn-primary:hover {
+        .btn-solid.theme-primary:hover {
             transform: translateY(-2px);
             box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
         }
@@ -66,7 +66,7 @@
     <div class="container">
         <div class="card">
             <div class="card-header text-center">
-                <i class="fas fa-lock me-2"></i>XOR + Hex 加密工具
+                <i class="fas fa-lock me-3"></i>XOR + Hex 加密工具
             </div>
             <div class="card-body">
                 <ul class="nav nav-tabs" id="encryptionTabs" role="tablist">
@@ -88,15 +88,15 @@
                             <label for="encrypt-key" class="form-label">密钥</label>
                             <input type="text" class="form-control" id="encrypt-key" placeholder="请输入密钥，例如 'guest'">
                         </div>
-                        <button type="button" class="btn btn-primary w-100" onclick="encrypt()">
-                            <i class="fas fa-lock me-2"></i>加密
+                        <button type="button" class="btn btn-solid theme-primary w-100" onclick="encrypt()">
+                            <i class="fas fa-lock me-3"></i>加密
                         </button>
-                        <div class="result-box mt-3">
-                            <h6 class="mb-2"><i class="fas fa-code me-2"></i>加密结果：</h6>
+                        <div class="result-box mt-5">
+                            <h6 class="mb-3"><i class="fas fa-code me-3"></i>加密结果：</h6>
                             <div id="encrypt-result"></div>
                         </div>
-                        <button type="button" class="btn btn-secondary w-100 mt-3" onclick="copyToClipboard('encrypt-result')">
-                            <i class="fas fa-copy me-2"></i>复制结果
+                        <button type="button" class="btn btn-solid theme-secondary w-100 mt-5" onclick="copyToClipboard('encrypt-result')">
+                            <i class="fas fa-copy me-3"></i>复制结果
                         </button>
                     </div>
                     <!-- 解密选项卡 -->
@@ -109,26 +109,26 @@
                             <label for="decrypt-key" class="form-label">密钥</label>
                             <input type="text" class="form-control" id="decrypt-key" placeholder="请输入密钥，例如 'guest'">
                         </div>
-                        <button type="button" class="btn btn-primary w-100" onclick="decrypt()">
-                            <i class="fas fa-unlock me-2"></i>解密
+                        <button type="button" class="btn btn-solid theme-primary w-100" onclick="decrypt()">
+                            <i class="fas fa-unlock me-3"></i>解密
                         </button>
-                        <div class="result-box mt-3">
-                            <h6 class="mb-2"><i class="fas fa-file-alt me-2"></i>解密结果：</h6>
+                        <div class="result-box mt-5">
+                            <h6 class="mb-3"><i class="fas fa-file-alt me-3"></i>解密结果：</h6>
                             <div id="decrypt-result"></div>
                         </div>
-                        <button type="button" class="btn btn-secondary w-100 mt-3" onclick="copyToClipboard('decrypt-result')">
-                            <i class="fas fa-copy me-2"></i>复制结果
+                        <button type="button" class="btn btn-solid theme-secondary w-100 mt-5" onclick="copyToClipboard('decrypt-result')">
+                            <i class="fas fa-copy me-3"></i>复制结果
                         </button>
                     </div>
                 </div>
             </div>
-            <div class="card-footer text-center text-muted">
+            <div class="card-footer text-center fg-secondary">
                 <small>基于 XOR + Hex 加密算法</small>
             </div>
         </div>
     </div>
 
-    <script src="../../js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="../../js/bootstrap-global.js"></script>
     <script>
         /**
          * 加密函数 (XOR + Hex)

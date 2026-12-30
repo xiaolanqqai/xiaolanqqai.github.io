@@ -38,38 +38,38 @@
 
 <body class="overflow-y-hidden">
 	<div class="z-3 d-flex flex-row position-fixed">
-		<button onclick="window.location.href = '../index.html'" type="button" class="btn btn-info shadow mt-3 mx-3 w-100px"><strong>返回</strong></button>
-		<button onclick="window.location.href = 'More.html'" type="button" class="btn btn-info shadow mt-3 w-100px"><strong>More</strong></button>
+		<button onclick="window.location.href = '../index.html'" type="button" class="btn btn-solid theme-info shadow mt-5 mx-5 w-100px"><strong>返回</strong></button>
+		<button onclick="window.location.href = 'More.html'" type="button" class="btn btn-solid theme-info shadow mt-5 w-100px"><strong>More</strong></button>
 	</div>
 
-	<div class="z-2 d-flex flex-column mx-auto mt-5 pt-2">
+	<div class="z-2 d-flex flex-column mx-auto mt-12 pt-3">
 		<!-- 密码输入区域 -->
 		<div id="password-section" class="mt-10">
-			<div class="password-container mw-500px mx-auto p-4 bg-white rounded-10 shadow-soft">
-				<h3 class="text-center mb-4">解密 MM 数据</h3>
-				<div class="password-display mb-4" id="password-display">____</div>
-				<div class="pattern-container grid-4 grid-sm-2 gap-15 my-4" id="pattern-container"></div>
+			<div class="password-container mw-500px mx-auto p-7 bg-white rounded-10 shadow-soft">
+				<h3 class="text-center mb-7">解密 MM 数据</h3>
+				<div class="password-display mb-7" id="password-display">____</div>
+				<div class="pattern-container grid-4 grid-sm-2 gap-15 my-7" id="pattern-container"></div>
 				<div class="error-message" id="error-message"></div>
 				<div class="lockout-message" id="lockout-message"></div>
-				<button id="clear-btn" class="btn btn-secondary w-100 mt-2">清除</button>
+				<button id="clear-btn" class="btn btn-solid theme-secondary w-100 mt-3">清除</button>
 			</div>
 		</div>
 
 		<!-- 解密后内容区域 -->
-		<div id="content-section" class="content-container mw-800px mx-auto p-4 d-none">
-			<h3 class="text-center mb-4">MM 数据</h3>
+		<div id="content-section" class="content-container mw-800px mx-auto p-7 d-none">
+			<h3 class="text-center mb-7">MM 数据</h3>
 			<div id="mm-content"></div>
 		</div>
 
 		<div class="fixed-bottom mx-1">
-			<div class=" container-fluid">
+			<div class="container-fluid">
 				<div class="float-end">
-					<span class="badge text-black-50">
+					<span class="badge fg-secondary">
 						<a href="https://xiaolanqqai-sturdy-journey-97xqj446r6wfpw6v.github.dev/" rel="nofollow noopener noreferrer" target="_blank">Dev</a> • 
 						<a id="uptime1" href="Develop.html">加载中...</a>
 					</span>
-					<span id="state1" class="badge text-bg-success">加载中...</span>
-					<a><div class="spinner-grow spinner-grow-sm text-info" role="status"></div></a>
+					<span id="state1" class="badge bg-success fg-contrast-success">加载中...</span>
+					<a><div class="spinner-grow spinner-sm text-info" role="status"></div></a>
 				</div>
 			</div>
 		</div>
@@ -387,23 +387,23 @@
 				let html = '';
 				
 				// 设置容器为Grid布局
-				mmContent.className = 'row g-3';
+				mmContent.className = 'row g-5';
 
 				data.forEach(entry => {
 					html += `
-						<div class="col-12 col-md-6 col-lg-4">
+						<div class="col-12 md:col-6 lg:col-4">
 							<div class="card h-100 shadow-sm border-0 bg-white">
 								<div class="card-body">
-									<h5 class="card-title text-primary border-bottom pb-2 mb-3">
-										<i class="fas fa-globe me-2"></i>${escapeHtml(entry.platform)}
+									<h5 class="text-primary border-bottom pb-3 mb-5">
+										<i class="fas fa-globe me-3"></i>${escapeHtml(entry.platform)}
 									</h5>
-									<p class="card-text mb-2">
-										<i class="fas fa-user me-2 text-secondary"></i>
+									<p class="mb-3">
+										<i class="fas fa-user me-3 text-secondary"></i>
 										<strong>账号:</strong> ${escapeHtml(entry.accountType)}
 									</p>
-									<p class="card-text">
-										<i class="fas fa-key me-2 text-secondary"></i>
-										<strong>模式:</strong> <span class="badge bg-info text-dark">${escapeHtml(entry.passwordPattern || '无')}</span>
+									<p class="">
+										<i class="fas fa-key me-3 text-secondary"></i>
+										<strong>模式:</strong> <span class="badge theme-info">${escapeHtml(entry.passwordPattern || '无')}</span>
 									</p>
 								</div>
 							</div>
@@ -414,7 +414,7 @@
 				mmContent.innerHTML = html;
 			} catch (error) {
 				console.error('解析JSON失败:', error);
-				mmContent.innerHTML = '<div class="alert alert-danger w-100">解析数据失败</div>';
+				mmContent.innerHTML = '<div class="alert theme-danger w-100">解析数据失败</div>';
 			}
 		}
 

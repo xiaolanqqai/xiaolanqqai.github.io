@@ -47,7 +47,7 @@ Xiaolan 是一个高效导航页系统，提供快速搜索、分类网站导航
 
 | 类别     | 名称                                                   | 版本/说明                                               |
 | ------ | ---------------------------------------------------- | --------------------------------------------------- |
-| UI 框架  | Bootstrap                                            | 5.3.0-alpha3（`js/bootstrap.bundle.min.js`）          |
+| UI 框架  | Bootstrap                                            | 6.0.0-alpha.2（ES Module，`js/bootstrap.bundle.min.js`） |
 | JS 库   | jQuery                                               | 3.5.1                                               |
 | 动画     | Particles.js                                         | 2.2.3（背景粒子）                                         |
 | 3D     | Three.js                                             | 0.170.0（`js/vendor/three@0.170.0/`，含 OrbitControls） |

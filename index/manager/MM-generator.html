@@ -13,193 +13,185 @@
     <div class="container container-main">
         
         <!-- 解密模态框 -->
-        <div class="modal fade" id="decryptModal" tabindex="-1" aria-labelledby="decryptModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="decryptModalLabel">文件解密</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <dialog class="dialog dialog-lg" id="decryptModal" aria-labelledby="decryptModalLabel">
+<div class="dialog-header">
+                <h5 class="dialog-title" id="decryptModalLabel">文件解密</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+            </div>
+            <div class="dialog-body">
+                <div class="mb-5">
+                    <label for="decryptPassword" class="form-label">请输入四位数图案密码：</label>
+                    <div class="password-input-container d-flex justify-content-center align-items-center gap-5 mb-7">
+                        <div class="password-input w-50px h-50px fs-24px" id="decryptPassword1"></div>
+                        <div class="password-input w-50px h-50px fs-24px" id="decryptPassword2"></div>
+                        <div class="password-input w-50px h-50px fs-24px" id="decryptPassword3"></div>
+                        <div class="password-input w-50px h-50px fs-24px" id="decryptPassword4"></div>
                     </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <label for="decryptPassword" class="form-label">请输入四位数图案密码：</label>
-                            <div class="password-input-container d-flex justify-content-center align-items-center gap-3 mb-4">
-                                <div class="password-input w-50px h-50px fs-24px" id="decryptPassword1"></div>
-                                <div class="password-input w-50px h-50px fs-24px" id="decryptPassword2"></div>
-                                <div class="password-input w-50px h-50px fs-24px" id="decryptPassword3"></div>
-                                <div class="password-input w-50px h-50px fs-24px" id="decryptPassword4"></div>
-                            </div>
-                            <div class="pattern-buttons d-flex justify-content-center gap-3">
-                                <button class="pattern-btn w-60px h-60px" id="patternA">
-                                    <svg class="w-40px h-40px" viewBox="0 0 40 40"><rect x="10" y="10" width="20" height="20" fill="none" stroke="#000" stroke-width="2"/></svg>
-                                </button>
-                                <button class="pattern-btn w-60px h-60px" id="patternB">
-                                    <svg class="w-40px h-40px" viewBox="0 0 40 40"><polygon points="20,10 30,30 10,30" fill="none" stroke="#000" stroke-width="2"/></svg>
-                                </button>
-                                <button class="pattern-btn w-60px h-60px" id="patternC">
-                                    <svg class="w-40px h-40px" viewBox="0 0 40 40"><polygon points="20,10 30,20 20,30 10,20" fill="none" stroke="#000" stroke-width="2"/></svg>
-                                </button>
-                                <button class="pattern-btn w-60px h-60px" id="patternD">
-                                    <svg class="w-40px h-40px" viewBox="0 0 40 40"><polygon points="20,10 25,18 33,20 27,26 28,34 20,30 12,34 13,26 7,20 15,18" fill="none" stroke="#000" stroke-width="2"/></svg>
-                                </button>
-                            </div>
-                            <div class="text-center mt-4">
-                                <button class="btn btn-secondary" id="clearDecryptPassword">清空</button>
-                            </div>
-                            <div class="text-danger mt-3 text-center" id="decryptError"></div>
-                            <div class="text-warning mt-3 text-center" id="decryptWarning"></div>
-                        </div>
+                    <div class="pattern-buttons d-flex justify-content-center gap-5">
+                        <button class="pattern-btn w-60px h-60px" id="patternA">
+                            <svg class="w-40px h-40px" viewBox="0 0 40 40"><rect x="10" y="10" width="20" height="20" fill="none" stroke="#000" stroke-width="2"/></svg>
+                        </button>
+                        <button class="pattern-btn w-60px h-60px" id="patternB">
+                            <svg class="w-40px h-40px" viewBox="0 0 40 40"><polygon points="20,10 30,30 10,30" fill="none" stroke="#000" stroke-width="2"/></svg>
+                        </button>
+                        <button class="pattern-btn w-60px h-60px" id="patternC">
+                            <svg class="w-40px h-40px" viewBox="0 0 40 40"><polygon points="20,10 30,20 20,30 10,20" fill="none" stroke="#000" stroke-width="2"/></svg>
+                        </button>
+                        <button class="pattern-btn w-60px h-60px" id="patternD">
+                            <svg class="w-40px h-40px" viewBox="0 0 40 40"><polygon points="20,10 25,18 33,20 27,26 28,34 20,30 12,34 13,26 7,20 15,18" fill="none" stroke="#000" stroke-width="2"/></svg>
+                        </button>
                     </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
-                        <button type="button" class="btn btn-primary" id="confirmDecrypt">确认解密</button>
+                    <div class="text-center mt-7">
+                        <button class="btn btn-solid theme-secondary" id="clearDecryptPassword">清空</button>
                     </div>
+                    <div class="fg-danger mt-5 text-center" id="decryptError"></div>
+                    <div class="text-warning mt-5 text-center" id="decryptWarning"></div>
                 </div>
             </div>
-        </div>
+            <div class="dialog-footer">
+                <button type="button" class="btn btn-solid theme-secondary" data-bs-dismiss="dialog">取消</button>
+                <button type="button" class="btn btn-solid theme-primary" id="confirmDecrypt">确认解密</button>
+            </div>
+        </dialog>
         
         <!-- 加密模态框 -->
-        <div class="modal fade" id="encryptModal" tabindex="-1" aria-labelledby="encryptModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="encryptModalLabel">文件加密</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <dialog class="dialog dialog-lg" id="encryptModal" aria-labelledby="encryptModalLabel">
+<div class="dialog-header">
+                <h5 class="dialog-title" id="encryptModalLabel">文件加密</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+            </div>
+            <div class="dialog-body">
+                <div class="mb-5">
+                    <label for="encryptPassword" class="form-label">请输入四位数图案密码：</label>
+                    <div class="password-input-container d-flex justify-content-center align-items-center gap-5 mb-7">
+                        <div class="password-input w-50px h-50px fs-24px" id="encryptPassword1"></div>
+                        <div class="password-input w-50px h-50px fs-24px" id="encryptPassword2"></div>
+                        <div class="password-input w-50px h-50px fs-24px" id="encryptPassword3"></div>
+                        <div class="password-input w-50px h-50px fs-24px" id="encryptPassword4"></div>
                     </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <label for="encryptPassword" class="form-label">请输入四位数图案密码：</label>
-                            <div class="password-input-container d-flex justify-content-center align-items-center gap-3 mb-4">
-                                <div class="password-input w-50px h-50px fs-24px" id="encryptPassword1"></div>
-                                <div class="password-input w-50px h-50px fs-24px" id="encryptPassword2"></div>
-                                <div class="password-input w-50px h-50px fs-24px" id="encryptPassword3"></div>
-                                <div class="password-input w-50px h-50px fs-24px" id="encryptPassword4"></div>
-                            </div>
-                            <div class="pattern-buttons d-flex justify-content-center gap-3">
-                                <button class="pattern-btn w-60px h-60px" id="encryptPatternA">
-                                    <svg class="w-40px h-40px" viewBox="0 0 40 40"><rect x="10" y="10" width="20" height="20" fill="none" stroke="#000" stroke-width="2"/></svg>
-                                </button>
-                                <button class="pattern-btn w-60px h-60px" id="encryptPatternB">
-                                    <svg class="w-40px h-40px" viewBox="0 0 40 40"><polygon points="20,10 30,30 10,30" fill="none" stroke="#000" stroke-width="2"/></svg>
-                                </button>
-                                <button class="pattern-btn w-60px h-60px" id="encryptPatternC">
-                                    <svg class="w-40px h-40px" viewBox="0 0 40 40"><polygon points="20,10 30,20 20,30 10,20" fill="none" stroke="#000" stroke-width="2"/></svg>
-                                </button>
-                                <button class="pattern-btn w-60px h-60px" id="encryptPatternD">
-                                    <svg class="w-40px h-40px" viewBox="0 0 40 40"><polygon points="20,10 25,18 33,20 27,26 28,34 20,30 12,34 13,26 7,20 15,18" fill="none" stroke="#000" stroke-width="2"/></svg>
-                                </button>
-                            </div>
-                            <div class="text-center mt-4">
-                                <button class="btn btn-secondary" id="clearEncryptPassword">清空</button>
-                            </div>
-                            <div class="text-danger mt-3 text-center" id="encryptError"></div>
-                        </div>
+                    <div class="pattern-buttons d-flex justify-content-center gap-5">
+                        <button class="pattern-btn w-60px h-60px" id="encryptPatternA">
+                            <svg class="w-40px h-40px" viewBox="0 0 40 40"><rect x="10" y="10" width="20" height="20" fill="none" stroke="#000" stroke-width="2"/></svg>
+                        </button>
+                        <button class="pattern-btn w-60px h-60px" id="encryptPatternB">
+                            <svg class="w-40px h-40px" viewBox="0 0 40 40"><polygon points="20,10 30,30 10,30" fill="none" stroke="#000" stroke-width="2"/></svg>
+                        </button>
+                        <button class="pattern-btn w-60px h-60px" id="encryptPatternC">
+                            <svg class="w-40px h-40px" viewBox="0 0 40 40"><polygon points="20,10 30,20 20,30 10,20" fill="none" stroke="#000" stroke-width="2"/></svg>
+                        </button>
+                        <button class="pattern-btn w-60px h-60px" id="encryptPatternD">
+                            <svg class="w-40px h-40px" viewBox="0 0 40 40"><polygon points="20,10 25,18 33,20 27,26 28,34 20,30 12,34 13,26 7,20 15,18" fill="none" stroke="#000" stroke-width="2"/></svg>
+                        </button>
                     </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
-                        <button type="button" class="btn btn-primary" id="confirmEncrypt">确认加密</button>
+                    <div class="text-center mt-7">
+                        <button class="btn btn-solid theme-secondary" id="clearEncryptPassword">清空</button>
                     </div>
+                    <div class="fg-danger mt-5 text-center" id="encryptError"></div>
                 </div>
             </div>
-        </div>
+            <div class="dialog-footer">
+                <button type="button" class="btn btn-solid theme-secondary" data-bs-dismiss="dialog">取消</button>
+                <button type="button" class="btn btn-solid theme-primary" id="confirmEncrypt">确认加密</button>
+            </div>
+        </dialog>
         
-        <div class="upload-section manager-card p-4 mb-4 text-center" id="uploadSection">
-            <h2 class="mb-4">请选择加载方式</h2>
+        <div class="upload-section manager-card p-7 mb-7 text-center" id="uploadSection">
+            <h2 class="mb-7">请选择加载方式</h2>
             
-            <div class="row justify-content-center g-4">
-                <div class="col-md-6">
-                    <div class="option-card p-4 h-100">
-                        <h5 class="fw-medium mb-3">从本地上传</h5>
+            <div class="row justify-content-center g-7">
+                <div class="md:col-6">
+                    <div class="option-card p-7 h-100">
+                        <h5 class="fw-medium mb-5">从本地上传</h5>
                         <input type="file" id="fileInput" class="d-none" accept=".json">
-                        <button id="uploadBtn" class="btn manager-btn-primary w-100 py-3">
-                            <i class="fas fa-upload me-2"></i>
+                        <button id="uploadBtn" class="btn manager-btn-primary w-100 py-5">
+                            <i class="fas fa-upload me-3"></i>
                             选择文件并上传
                         </button>
-                        <div id="fileInfo" class="mt-3 p-2 bg-light rounded small"></div>
+                        <div id="fileInfo" class="mt-5 p-3 bg-light rounded small"></div>
                     </div>
                 </div>
                 
-                <div class="col-md-6">
-                    <div class="option-card p-4 h-100">
-                        <h5 class="fw-medium mb-3">从网络加载</h5>
-                        <button id="loadUrlBtn" class="btn manager-btn-warning w-100 py-3">
-                            <i class="fas fa-link me-2"></i>
+                <div class="md:col-6">
+                    <div class="option-card p-7 h-100">
+                        <h5 class="fw-medium mb-5">从网络加载</h5>
+                        <button id="loadUrlBtn" class="btn manager-btn-warning w-100 py-5">
+                            <i class="fas fa-link me-3"></i>
                             加载文件
                         </button>
-                        <div id="urlError" class="text-danger mt-2 small"></div>
+                        <div id="urlError" class="fg-danger mt-3 small"></div>
                     </div>
                 </div>
             </div>
             
-            <div id="loading" class="mt-4 d-none">
+            <div id="loading" class="mt-7 d-none">
                 <!-- 冗余的加载指示器已由 manager-common.js 接管 -->
             </div>
         </div>
         
         <div class="main-content d-none flex-column" id="mainContent">
-            <div class="row g-4 mb-4">
-                <div class="col-lg-6">
-                    <div class="manager-card p-4 h-100">
-                        <h4 class="text-primary fw-semibold border-bottom pb-2 mb-3">添加新条目</h4>
-                        <p class="text-muted mb-3">在此处添加新的密码模式条目，添加后将在右侧列表中显示</p>
+            <div class="row g-7 mb-7">
+                <div class="lg:col-6">
+                    <div class="manager-card p-7 h-100">
+                        <h4 class="text-primary fw-semibold border-bottom pb-3 mb-5">添加新条目</h4>
+                        <p class="fg-secondary mb-5">在此处添加新的密码模式条目，添加后将在右侧列表中显示</p>
                         
-                        <form id="entryForm" class="mb-4">
-                            <div class="mb-3">
+                        <form id="entryForm" class="mb-7">
+                            <div class="mb-5">
                                 <label for="platform" class="form-label">平台</label>
                                 <input type="text" class="form-control" id="platform" placeholder="例如: 工作邮箱、GitHub、QQ" required>
                             </div>
                             
-                            <div class="mb-3">
+                            <div class="mb-5">
                                 <label for="accountType" class="form-label">账号:</label>
                                 <input type="text" class="form-control" id="accountType" placeholder="例如: 邮箱、微信、经典" required>
                             </div>
                             
-                            <div class="mb-3">
+                            <div class="mb-5">
                                 <label for="passwordPattern" class="form-label">MM:</label>
                                 <input type="text" class="form-control" id="passwordPattern" placeholder="例如: 大经典、错位小@数字">
-                                <div class="mt-2 d-flex flex-wrap gap-2">
-                                    <button type="button" class="quick-insert-btn btn btn-sm btn-outline-primary" data-value="大经典">大经典</button>
-                                    <button type="button" class="quick-insert-btn btn btn-sm btn-outline-primary" data-value="小经典">小经典</button>
-                                    <button type="button" class="quick-insert-btn btn btn-sm btn-outline-primary" data-value="错位小">错位小</button>
-                                    <button type="button" class="quick-insert-btn btn btn-sm btn-outline-primary" data-value="@">@</button>
-                                    <button type="button" class="quick-insert-btn btn btn-sm btn-outline-primary" data-value="数字">数字</button>
+                                <div class="mt-3 d-flex flex-wrap gap-3">
+                                    <button type="button" class="quick-insert-btn btn btn-sm btn-outline theme-primary" data-value="大经典">大经典</button>
+                                    <button type="button" class="quick-insert-btn btn btn-sm btn-outline theme-primary" data-value="小经典">小经典</button>
+                                    <button type="button" class="quick-insert-btn btn btn-sm btn-outline theme-primary" data-value="错位小">错位小</button>
+                                    <button type="button" class="quick-insert-btn btn btn-sm btn-outline theme-primary" data-value="@">@</button>
+                                    <button type="button" class="quick-insert-btn btn btn-sm btn-outline theme-primary" data-value="数字">数字</button>
                                 </div>
                             </div>
                             
                             <button type="submit" class="btn manager-btn-primary w-100">添加条目</button>
                         </form>
                         
-                        <div id="editForm" class="d-none p-3 rounded border-start border-primary" style="background-color:var(--bg-secondary)">
-                            <h3 class="mb-3">编辑条目</h3>
-                            <div class="mb-3">
+                        <div id="editForm" class="d-none p-5 rounded border-start border-primary" style="background-color:var(--bg-secondary)">
+                            <h3 class="mb-5">编辑条目</h3>
+                            <div class="mb-5">
                                 <label for="editPlatform" class="form-label">平台</label>
                                 <input type="text" class="form-control" id="editPlatform" placeholder="例如: 工作邮箱、GitHub、QQ" required>
                             </div>
                             
-                            <div class="mb-3">
+                            <div class="mb-5">
                                 <label for="editAccountType" class="form-label">账号:</label>
                                 <input type="text" class="form-control" id="editAccountType" placeholder="例如: 邮箱、微信、经典" required>
                             </div>
                             
-                            <div class="mb-3">
+                            <div class="mb-5">
                                 <label for="editPasswordPattern" class="form-label">MM:</label>
                                 <input type="text" class="form-control" id="editPasswordPattern" placeholder="例如: 大经典、错位小@数字">
-                                <div class="mt-2 d-flex flex-wrap gap-2">
-                                    <button type="button" class="quick-insert-btn-edit btn btn-sm btn-outline-primary" data-value="大经典">大经典</button>
-                                    <button type="button" class="quick-insert-btn-edit btn btn-sm btn-outline-primary" data-value="小经典">小经典</button>
-                                    <button type="button" class="quick-insert-btn-edit btn btn-sm btn-outline-primary" data-value="错位小">错位小</button>
-                                    <button type="button" class="quick-insert-btn-edit btn btn-sm btn-outline-primary" data-value="@">@</button>
-                                    <button type="button" class="quick-insert-btn-edit btn btn-sm btn-outline-primary" data-value="数字">数字</button>
+                                <div class="mt-3 d-flex flex-wrap gap-3">
+                                    <button type="button" class="quick-insert-btn-edit btn btn-sm btn-outline theme-primary" data-value="大经典">大经典</button>
+                                    <button type="button" class="quick-insert-btn-edit btn btn-sm btn-outline theme-primary" data-value="小经典">小经典</button>
+                                    <button type="button" class="quick-insert-btn-edit btn btn-sm btn-outline theme-primary" data-value="错位小">错位小</button>
+                                    <button type="button" class="quick-insert-btn-edit btn btn-sm btn-outline theme-primary" data-value="@">@</button>
+                                    <button type="button" class="quick-insert-btn-edit btn btn-sm btn-outline theme-primary" data-value="数字">数字</button>
                                 </div>
                             </div>
                             
-                            <div class="d-grid gap-2 d-md-flex">
+                            <div class="d-grid gap-3 md:d-flex">
                                 <button id="saveEditBtn" class="btn manager-btn-success flex-fill">保存修改</button>
                                 <button id="cancelEditBtn" class="btn manager-btn-warning flex-fill">取消</button>
                             </div>
                         </div>
                         
-                        <div class="p-3 rounded mt-4" style="background-color:rgba(90,200,250,0.1)">
+                        <div class="p-5 rounded mt-7" style="background-color:rgba(90,200,250,0.1)">
                             <strong>使用说明：</strong><br>
                             1. 填写平台、账号类型和密码模式<br>
                             2. 点击"添加条目"按钮添加到右侧列表<br>
@@ -209,16 +201,16 @@
                     </div>
                 </div>
                 
-                <div class="col-lg-6">
-                    <div class="manager-card p-4 h-100 d-flex flex-column">
-                        <h4 class="text-primary fw-semibold border-bottom pb-2 mb-3">已添加条目 <small class="text-muted fs-6">(拖拽排序)</small></h4>
-                        <p class="text-muted mb-3">所有已添加的条目列表，支持拖拽排序和删除操作</p>
+                <div class="lg:col-6">
+                    <div class="manager-card p-7 h-100 d-flex flex-column">
+                        <h4 class="text-primary fw-semibold border-bottom pb-3 mb-5">已添加条目 <small class="fg-secondary fs-md">(拖拽排序)</small></h4>
+                        <p class="fg-secondary mb-5">所有已添加的条目列表，支持拖拽排序和删除操作</p>
                         
                         <div class="entries-container flex-grow-1 d-flex flex-column">
-                            <div id="entriesList" class="entries-list flex-grow-1 overflow-auto mb-3">
+                            <div id="entriesList" class="entries-list flex-grow-1 overflow-auto mb-5">
                                 <!-- 条目将在这里动态添加 -->
                             </div>
-                            <div id="listStats" class="bg-light p-2 rounded text-center"></div>
+                            <div id="listStats" class="bg-light p-3 rounded text-center"></div>
                         </div>
                         
                         <!-- 生成的HTML文件不再包含跳转按钮 -->
@@ -227,12 +219,12 @@
             </div>
             
             <div class="download-section text-center">
-                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
-                    <button id="downloadBtn" class="btn manager-btn-success btn-lg px-4">下载JSON文件</button>
-                    <button id="githubSaveBtn" class="btn btn-primary btn-lg px-4">
-                        <i class="fab fa-github me-2"></i>同步到 GitHub
+                <div class="d-grid gap-3 md:d-flex md:justify-content-center">
+                    <button id="downloadBtn" class="btn manager-btn-success btn-lg px-7">下载JSON文件</button>
+                    <button id="githubSaveBtn" class="btn btn-solid theme-primary btn-lg px-7">
+                        <i class="fab fa-github me-3"></i>同步到 GitHub
                     </button>
-                    <button id="resetBtn" class="btn btn-secondary btn-lg px-4">重置</button>
+                    <button id="resetBtn" class="btn btn-solid theme-secondary btn-lg px-7">重置</button>
                 </div>
             </div>
         </div>
@@ -380,9 +372,9 @@
             const saveEditBtn = document.getElementById('saveEditBtn');
             const cancelEditBtn = document.getElementById('cancelEditBtn');
             const clearLogsBtn = document.getElementById('clearLogsBtn');
-            const decryptModal = new bootstrap.Modal(document.getElementById('decryptModal'));
-            const encryptModal = new bootstrap.Modal(document.getElementById('encryptModal'));
-            const githubSyncEncryptModal = new bootstrap.Modal(document.getElementById('githubSyncEncryptModal'));
+            const decryptModal = new bootstrap.Dialog(document.getElementById('decryptModal'));
+            const encryptModal = new bootstrap.Dialog(document.getElementById('encryptModal'));
+            const githubSyncEncryptModal = new bootstrap.Dialog(document.getElementById('githubSyncEncryptModal'));
 
             // 绑定日志清除按钮事件
             if (clearLogsBtn) {
@@ -920,14 +912,14 @@
                 entriesList.innerHTML = '';
                 
                 if (entries.length === 0) {
-                    entriesList.innerHTML = '<div class="text-center p-5 text-muted fst-italic">暂无条目，请先在左侧添加条目</div>';
+                    entriesList.innerHTML = '<div class="text-center p-12 fg-secondary fst-italic">暂无条目，请先在左侧添加条目</div>';
                     updateStats();
                     return;
                 }
                 
                 entries.forEach((entry, index) => {
                     const entryItem = document.createElement('div');
-                    entryItem.className = 'entry-item d-flex justify-content-between align-items-center p-2 mb-2 rounded';
+                    entryItem.className = 'entry-item d-flex justify-content-between align-items-center p-3 mb-3 rounded';
                     entryItem.draggable = true;
                     entryItem.dataset.index = index;
                     
@@ -936,17 +928,17 @@
                     if (entry.passwordPattern) displayText += `：${entry.passwordPattern}`;
                     
                     entryItem.innerHTML = `
-                        <div class="drag-handle me-2">≡</div>
+                        <div class="drag-handle me-3">≡</div>
                         <div class="entry-info flex-grow-1 text-truncate">${displayText}</div>
                         <div class="entry-actions">
-                            <button class="btn btn-danger btn-sm">删除</button>
+                            <button class="btn btn-solid theme-danger btn-sm">删除</button>
                         </div>
                     `;
                     
                     entriesList.appendChild(entryItem);
                     
                     // 添加删除事件
-                    entryItem.querySelector('.btn-danger').addEventListener('click', function() {
+                    entryItem.querySelector('.btn-solid.theme-danger').addEventListener('click', function() {
                         const deletedEntry = entries[index];
                         entries.splice(index, 1);
                         renderEntriesList();
@@ -1071,52 +1063,48 @@
     </script>
     
     <!-- GitHub 同步加密模态框 -->
-    <div class="modal fade" id="githubSyncEncryptModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title"><i class="fas fa-lock me-2"></i>加密并同步到 GitHub</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    <dialog class="dialog" id="githubSyncEncryptModal">
+<div class="dialog-header">
+            <h5 class="dialog-title"><i class="fas fa-lock me-3"></i>加密并同步到 GitHub</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+        </div>
+        <div class="dialog-body">
+            <div class="alert theme-warning">
+                <small><i class="fas fa-exclamation-triangle me-1"></i>同步到 GitHub 前，数据将使用您设置的图案密码进行 AES 加密，以确保数据安全。</small>
+            </div>
+            <div class="mb-5">
+                <label class="form-label text-center d-block">请输入四位数图案密码：</label>
+                <div class="password-input-container d-flex justify-content-center align-items-center gap-5 mb-7">
+                    <div class="password-input w-50px h-50px fs-24px" id="syncEncryptPassword1"></div>
+                    <div class="password-input w-50px h-50px fs-24px" id="syncEncryptPassword2"></div>
+                    <div class="password-input w-50px h-50px fs-24px" id="syncEncryptPassword3"></div>
+                    <div class="password-input w-50px h-50px fs-24px" id="syncEncryptPassword4"></div>
                 </div>
-                <div class="modal-body">
-                    <div class="alert alert-warning">
-                        <small><i class="fas fa-exclamation-triangle me-1"></i>同步到 GitHub 前，数据将使用您设置的图案密码进行 AES 加密，以确保数据安全。</small>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label text-center d-block">请输入四位数图案密码：</label>
-                        <div class="password-input-container d-flex justify-content-center align-items-center gap-3 mb-4">
-                            <div class="password-input w-50px h-50px fs-24px" id="syncEncryptPassword1"></div>
-                            <div class="password-input w-50px h-50px fs-24px" id="syncEncryptPassword2"></div>
-                            <div class="password-input w-50px h-50px fs-24px" id="syncEncryptPassword3"></div>
-                            <div class="password-input w-50px h-50px fs-24px" id="syncEncryptPassword4"></div>
-                        </div>
-                        <div class="pattern-buttons d-flex justify-content-center gap-3">
-                            <button class="pattern-btn w-60px h-60px" id="syncEncryptPatternA">
-                                <svg class="w-40px h-40px" viewBox="0 0 40 40"><rect x="10" y="10" width="20" height="20" fill="none" stroke="#000" stroke-width="2"/></svg>
-                            </button>
-                            <button class="pattern-btn w-60px h-60px" id="syncEncryptPatternB">
-                                <svg class="w-40px h-40px" viewBox="0 0 40 40"><polygon points="20,10 30,30 10,30" fill="none" stroke="#000" stroke-width="2"/></svg>
-                            </button>
-                            <button class="pattern-btn w-60px h-60px" id="syncEncryptPatternC">
-                                <svg class="w-40px h-40px" viewBox="0 0 40 40"><polygon points="20,10 30,20 20,30 10,20" fill="none" stroke="#000" stroke-width="2"/></svg>
-                            </button>
-                            <button class="pattern-btn w-60px h-60px" id="syncEncryptPatternD">
-                                <svg class="w-40px h-40px" viewBox="0 0 40 40"><polygon points="20,10 25,18 33,20 27,26 28,34 20,30 12,34 13,26 7,20 15,18" fill="none" stroke="#000" stroke-width="2"/></svg>
-                            </button>
-                        </div>
-                        <div class="text-center mt-4">
-                            <button class="btn btn-secondary" id="clearSyncEncryptPassword">清空</button>
-                        </div>
-                        <div class="text-danger mt-3 text-center" id="syncEncryptError"></div>
-                    </div>
+                <div class="pattern-buttons d-flex justify-content-center gap-5">
+                    <button class="pattern-btn w-60px h-60px" id="syncEncryptPatternA">
+                        <svg class="w-40px h-40px" viewBox="0 0 40 40"><rect x="10" y="10" width="20" height="20" fill="none" stroke="#000" stroke-width="2"/></svg>
+                    </button>
+                    <button class="pattern-btn w-60px h-60px" id="syncEncryptPatternB">
+                        <svg class="w-40px h-40px" viewBox="0 0 40 40"><polygon points="20,10 30,30 10,30" fill="none" stroke="#000" stroke-width="2"/></svg>
+                    </button>
+                    <button class="pattern-btn w-60px h-60px" id="syncEncryptPatternC">
+                        <svg class="w-40px h-40px" viewBox="0 0 40 40"><polygon points="20,10 30,20 20,30 10,20" fill="none" stroke="#000" stroke-width="2"/></svg>
+                    </button>
+                    <button class="pattern-btn w-60px h-60px" id="syncEncryptPatternD">
+                        <svg class="w-40px h-40px" viewBox="0 0 40 40"><polygon points="20,10 25,18 33,20 27,26 28,34 20,30 12,34 13,26 7,20 15,18" fill="none" stroke="#000" stroke-width="2"/></svg>
+                    </button>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
-                    <button type="button" class="btn btn-primary" id="confirmSyncToGithub">加密并同步</button>
+                <div class="text-center mt-7">
+                    <button class="btn btn-solid theme-secondary" id="clearSyncEncryptPassword">清空</button>
                 </div>
+                <div class="fg-danger mt-5 text-center" id="syncEncryptError"></div>
             </div>
         </div>
-    </div>
+        <div class="dialog-footer">
+            <button type="button" class="btn btn-solid theme-secondary" data-bs-dismiss="dialog">取消</button>
+            <button type="button" class="btn btn-solid theme-primary" id="confirmSyncToGithub">加密并同步</button>
+        </div>
+    </dialog>
 
 </body>
 </html>
